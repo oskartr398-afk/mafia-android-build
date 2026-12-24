@@ -29,12 +29,25 @@ jobs:
             fi
           done
 
-      - run: npm install
-      - run: npx cap add android || true
-      - run: |
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add Android platform
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android || (npm install --no-save @capacitor/core @capacitor/cli @capacitor/android && npx cap add android)
+          fi
+          ls -la android/app/src/main/AndroidManifest.xml
+
+      - name: Patch AndroidManifest
+        run: |
           node -e "
             const fs = require('fs');
             const p = 'android/app/src/main/AndroidManifest.xml';
+            if (!fs.existsSync(p)) {
+              console.error('AndroidManifest.xml not found');
+              process.exit(1);
+            }
             let xml = fs.readFileSync(p, 'utf8');
             const perms = '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n    <uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />';
             if (!xml.includes('RECORD_AUDIO')) {
@@ -43,12 +56,15 @@ jobs:
             xml = xml.replace('android:usesCleartextTraffic=\"true\"', 'android:usesCleartextTraffic=\"false\"');
             fs.writeFileSync(p, xml);
           "
-      - run: npx cap sync android
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
 
       - name: Decode Keystore
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
+          mkdir -p android/app
           echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
 
       - name: Build AAB and APK
@@ -65,5 +81,8 @@ jobs:
             -Pandroid.injected.signing.key.password="$KEY_PASS"
 
       - uses: actions/upload-artifact@v4
-
-        
+        with:
+          name: play-console-builds
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/debug/app-debug.apk
