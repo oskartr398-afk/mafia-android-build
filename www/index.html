@@ -56,18 +56,12 @@
       will-change: transform;
     }
     .plasma.a {
-      width: 88vw;
-      height: 88vw;
-      top: -26vw;
-      right: -24vw;
+      width: 88vw; height: 88vw; top: -26vw; right: -24vw;
       background: conic-gradient(from 40deg, #00e5ff, #005f99, #ff1e56, #00e5ff);
       animation: orbitA 18s ease-in-out infinite alternate;
     }
     .plasma.b {
-      width: 82vw;
-      height: 82vw;
-      bottom: -28vw;
-      left: -24vw;
+      width: 82vw; height: 82vw; bottom: -28vw; left: -24vw;
       background: conic-gradient(from 210deg, #ff1e56, #4a041d, #00b4d8, #ff1e56);
       animation: orbitB 22s ease-in-out infinite alternate;
     }
@@ -81,529 +75,163 @@
     }
 
     #waveCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 1; pointer-events: none;
     }
 
     .entry-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: center;
       padding: 18px;
       background: rgba(3, 7, 18, 0.72);
       backdrop-filter: blur(22px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .entry-screen.hide {
-      opacity: 0;
-      transform: scale(1.04);
-      pointer-events: none;
+      opacity: 0; transform: scale(1.04); pointer-events: none;
     }
     .entry-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      padding: 24px 20px;
-      border-radius: 32px;
+      width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto;
+      padding: 24px 20px; border-radius: 32px;
       background: linear-gradient(165deg, rgba(11, 29, 62, 0.86), rgba(34, 8, 24, 0.78) 60%, rgba(4, 11, 24, 0.94));
       border: 1.5px solid rgba(0, 229, 255, 0.45);
       box-shadow: 0 0 60px rgba(0, 229, 255, 0.2), 0 24px 70px rgba(0, 0, 0, 0.85);
     }
 
     .app-icon-badge {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 12px;
-      border-radius: 26px;
-      display: grid;
-      place-items: center;
+      width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 26px;
+      display: grid; place-items: center;
       background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 30, 86, 0.22));
       border: 1.5px solid rgba(0, 229, 255, 0.6);
       box-shadow: 0 0 36px rgba(0, 229, 255, 0.4), 0 0 24px rgba(255, 30, 86, 0.28);
     }
 
-    .roles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
+    .roles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
     .role-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 20px;
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 20px;
       background: linear-gradient(155deg, rgba(0, 229, 255, 0.16), rgba(255, 30, 86, 0.14), rgba(5, 13, 28, 0.9));
       border: 1px solid rgba(0, 229, 255, 0.34);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 20px rgba(0, 180, 216, 0.14);
     }
-    .role-card.citizen-wide {
-      grid-column: 1 / -1;
-    }
+    .role-card.citizen-wide { grid-column: 1 / -1; }
     .role-glyph {
-      flex: 0 0 40px;
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: rgba(3, 12, 26, 0.85);
-      border: 1px solid rgba(0, 229, 255, 0.45);
+      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: rgba(3, 12, 26, 0.85); border: 1px solid rgba(0, 229, 255, 0.45);
       box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
     }
-    .role-card strong {
-      display: block;
-      font-size: 14px;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-    .role-card span {
-      font-size: 12px;
-      color: var(--text-soft);
-      line-height: 1.45;
-    }
+    .role-card strong { display: block; font-size: 14px; color: var(--gold); margin-bottom: 3px; }
+    .role-card span { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
 
-    .rules-box {
-      display: grid;
-      gap: 8px;
-      margin: 12px 0 18px;
-    }
+    .rules-box { display: grid; gap: 8px; margin: 12px 0 18px; }
     .rule-pill {
-      padding: 10px 13px;
-      border-radius: 18px;
-      font-size: 12.5px;
-      color: var(--text);
+      padding: 10px 13px; border-radius: 18px; font-size: 12.5px; color: var(--text);
       background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(255, 30, 86, 0.08));
       border: 1px solid rgba(0, 229, 255, 0.28);
     }
 
     .app {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 12px;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      position: relative; z-index: 2; max-width: 680px; margin: 0 auto;
+      padding: 12px; min-height: 100dvh; display: flex; flex-direction: column; gap: 12px;
     }
 
     .glass {
-      background: var(--glass);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 16px;
-      backdrop-filter: blur(20px);
+      background: var(--glass); border: 1px solid var(--line); border-radius: 28px;
+      padding: 16px; backdrop-filter: blur(20px);
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border-radius: 24px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .status-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-left: 8px;
-      background: var(--crimson);
-      box-shadow: 0 0 14px var(--crimson);
-    }
-    .status-dot.online {
-      background: var(--ok);
-      box-shadow: 0 0 16px var(--ok);
-    }
-    .status-dot.connecting {
-      background: var(--gold);
-      box-shadow: 0 0 14px var(--gold);
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 24px; gap: 10px; flex-wrap: wrap; }
+    .status-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-left: 8px; background: var(--crimson); box-shadow: 0 0 14px var(--crimson); }
+    .status-dot.online { background: var(--ok); box-shadow: 0 0 16px var(--ok); }
+    .status-dot.connecting { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-soft);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
+    label { display: block; font-size: 12px; color: var(--text-soft); margin-bottom: 6px; font-weight: 700; }
     input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(0, 229, 255, 0.36);
-      background: rgba(4, 13, 29, 0.9);
-      color: var(--text);
-      font-size: 14.5px;
-      outline: none;
-    }
-    input:focus {
-      border-color: var(--aqua);
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      width: 100%; padding: 12px 14px; border-radius: 18px;
+      border: 1px solid rgba(0, 229, 255, 0.36); background: rgba(4, 13, 29, 0.9);
+      color: var(--text); font-size: 14.5px; outline: none;
     }
 
     .lux-btn {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      border-radius: 20px;
-      padding: 13px 16px;
-      font-size: 14.5px;
-      font-weight: 900;
-      cursor: pointer;
-      color: #031220;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.55); border-radius: 20px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 900; cursor: pointer; color: #031220;
       background: linear-gradient(135deg, #00f5ff, #0077b6 55%, #00b4d8);
-      box-shadow:
-        0 0 24px rgba(0, 229, 255, 0.42),
-        0 10px 28px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.42), 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       transition: transform 0.16s ease, box-shadow 0.22s ease;
     }
     .lux-btn:active { transform: scale(0.96); }
     .lux-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
-    .lux-btn.aqua-glass {
-      color: var(--text);
-      background: linear-gradient(145deg, rgba(0, 229, 255, 0.24), rgba(6, 24, 52, 0.92));
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-    .lux-btn.crimson {
-      color: #fff;
-      border-color: rgba(255, 30, 86, 0.75);
-      background: linear-gradient(135deg, #ff1e56, #8d082b);
-      box-shadow: 0 0 26px rgba(255, 30, 86, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-    .lux-btn.gold {
-      color: #160e02;
-      border-color: rgba(255, 207, 86, 0.85);
-      background: linear-gradient(135deg, #ffe07d, #d97706);
-      box-shadow: 0 0 24px rgba(255, 207, 86, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    .lux-btn.active-seat-btn {
-      color: #031220;
-      border-color: #9ff8ff;
-      background: linear-gradient(135deg, #00f5d4, #0096c7);
-      box-shadow: 0 0 26px rgba(0, 245, 212, 0.5);
-    }
+    .lux-btn.aqua-glass { color: var(--text); background: linear-gradient(145deg, rgba(0, 229, 255, 0.24), rgba(6, 24, 52, 0.92)); box-shadow: 0 0 20px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+    .lux-btn.crimson { color: #fff; border-color: rgba(255, 30, 86, 0.75); background: linear-gradient(135deg, #ff1e56, #8d082b); box-shadow: 0 0 26px rgba(255, 30, 86, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .lux-btn.gold { color: #160e02; border-color: rgba(255, 207, 86, 0.85); background: linear-gradient(135deg, #ffe07d, #d97706); box-shadow: 0 0 24px rgba(255, 207, 86, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+    .lux-btn.active-seat-btn { color: #031220; border-color: #9ff8ff; background: linear-gradient(135deg, #00f5d4, #0096c7); box-shadow: 0 0 26px rgba(0, 245, 212, 0.5); }
 
     .ripple-glow {
-      position: absolute;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(0);
+      position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
       background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(0, 229, 255, 0.2) 60%, transparent);
-      pointer-events: none;
-      animation: rippleAnim 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none; animation: rippleAnim 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes rippleAnim {
-      to { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
-    }
+    @keyframes rippleAnim { to { transform: translate(-50%, -50%) scale(3.4); opacity: 0; } }
 
     .aqua-switch {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 4px;
-      border-radius: 18px;
-      background: rgba(3, 12, 26, 0.94);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      box-shadow: inset 0 0 16px rgba(0, 229, 255, 0.16);
-      overflow: hidden;
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
+      border-radius: 18px; background: rgba(3, 12, 26, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.45); overflow: hidden;
     }
     .switch-thumb {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      right: 4px;
-      width: calc(50% - 4px);
-      border-radius: 14px;
-      background: linear-gradient(135deg, #00f5d4, #0096c7);
+      position: absolute; top: 4px; bottom: 4px; right: 4px; width: calc(50% - 4px);
+      border-radius: 14px; background: linear-gradient(135deg, #00f5d4, #0096c7);
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
     }
     .aqua-switch.secret .switch-thumb { transform: translateX(-100%); }
-    .switch-opt {
-      position: relative;
-      z-index: 1;
-      border: 0;
-      background: transparent;
-      color: var(--text-soft);
-      font-weight: 900;
-      font-size: 12.5px;
-      padding: 10px 6px;
-      cursor: pointer;
-    }
+    .switch-opt { position: relative; z-index: 1; border: 0; background: transparent; color: var(--text-soft); font-weight: 900; font-size: 12.5px; padding: 10px 6px; cursor: pointer; }
     .switch-opt.active { color: #021220; }
 
-    .phase-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 12px;
-    }
+    .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
     .phase-btn {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(0, 229, 255, 0.38);
-      border-radius: 16px;
-      padding: 9px 6px;
+      position: relative; overflow: hidden; border: 1px solid rgba(0, 229, 255, 0.38); border-radius: 16px; padding: 9px 6px;
       background: linear-gradient(160deg, rgba(0, 229, 255, 0.16), rgba(4, 18, 40, 0.92));
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.16);
+      color: var(--text); font-size: 12px; font-weight: 900; cursor: pointer;
     }
-    .phase-btn.active {
-      color: #031220;
-      border-color: #b5fbff;
-      background: linear-gradient(135deg, #00f5ff, #0096c7);
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
-    }
+    .phase-btn.active { color: #031220; border-color: #b5fbff; background: linear-gradient(135deg, #00f5ff, #0096c7); box-shadow: 0 0 24px rgba(0, 229, 255, 0.55); }
 
     .arena {
-      position: relative;
-      width: 100%;
-      max-width: 500px;
-      aspect-ratio: 1 / 1;
-      margin: 16px auto 8px;
-      border-radius: 50%;
+      position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1; margin: 16px auto 8px; border-radius: 50%;
       background: radial-gradient(circle, rgba(0, 229, 255, 0.2), rgba(255, 30, 86, 0.16), rgba(3, 10, 24, 0.95) 75%);
       border: 2px solid rgba(0, 229, 255, 0.46);
       box-shadow: inset 0 0 55px rgba(0, 229, 255, 0.25), 0 0 50px rgba(255, 30, 86, 0.18);
     }
     .arena-core {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 39%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
-      background: rgba(4, 15, 34, 0.94);
-      border: 1.5px solid rgba(0, 229, 255, 0.45);
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.24);
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 39%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px;
+      background: rgba(4, 15, 34, 0.94); border: 1.5px solid rgba(0, 229, 255, 0.45);
     }
 
     .seat {
-      position: absolute;
-      width: 82px;
-      height: 82px;
-      margin: -41px;
-      z-index: 4;
-      border-radius: 50%;
-      overflow: hidden;
-      cursor: pointer;
-      border: 2px solid rgba(0, 229, 255, 0.55);
-      background: linear-gradient(160deg, rgba(10, 36, 72, 0.96), rgba(32, 7, 22, 0.94));
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: absolute; width: 82px; height: 82px; margin: -41px; z-index: 4; border-radius: 50%; overflow: hidden; cursor: pointer;
+      border: 2px solid rgba(0, 229, 255, 0.55); background: linear-gradient(160deg, rgba(10, 36, 72, 0.96), rgba(32, 7, 22, 0.94));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 207, 86, 0.55), 0 0 28px rgba(255, 207, 86, 0.5); }
+    .seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 207, 86, 0.55); }
     .seat.speaking { border-color: var(--ok); box-shadow: 0 0 30px rgba(0, 245, 184, 0.9); }
     .seat.dead { opacity: 0.35; filter: saturate(0.2); }
     .seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .seat .tag { position: relative; z-index: 2; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: rgba(2, 8, 18, 0.78); color: var(--text); }
     .seat .votes { position: relative; z-index: 2; font-size: 9.5px; font-weight: 900; color: var(--gold); margin-top: 2px; }
 
-    .cam-bar {
-      margin-top: 10px;
-      border-radius: 22px;
-      border: 1px solid rgba(0, 229, 255, 0.42);
-      background: rgba(4, 14, 30, 0.92);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 12px;
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
-    }
-    .cam-bar video { width: 104px; height: 76px; border-radius: 16px; object-fit: cover; transform: scaleX(-1); background: #000; border: 1px solid rgba(0, 229, 255, 0.4); }
+    .cam-bar { margin-top: 10px; border-radius: 22px; border: 1px solid rgba(0, 229, 255, 0.42); background: rgba(4, 14, 30, 0.92); display: flex; align-items: center; gap: 12px; padding: 9px 12px; }
+    .cam-bar video { width: 104px; height: 76px; border-radius: 16px; object-fit: cover; transform: scaleX(-1); background: #000; }
 
-    .night-veil {
-      position: absolute;
-      inset: 0;
-      z-index: 15;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 22px;
-      background: radial-gradient(circle, rgba(4, 10, 24, 0.97), rgba(107, 9, 38, 0.98));
-      backdrop-filter: blur(12px);
-    }
+    .night-veil { position: absolute; inset: 0; z-index: 15; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px; background: radial-gradient(circle, rgba(4, 10, 24, 0.97), rgba(107, 9, 38, 0.98)); }
 
     .round-banner {
-      position: fixed;
-      top: 18%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.85);
-      z-index: 60;
-      padding: 18px 34px;
-      border-radius: 999px;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #031220;
-      background: linear-gradient(135deg, #ffe07d, #00f5ff 55%, #ff1e56);
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 55px rgba(0, 229, 255, 0.75), 0 0 40px rgba(255, 30, 86, 0.55);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .round-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 55;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(2, 6, 14, 0.82);
-      backdrop-filter: blur(12px);
-    }
-    .modal-box {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      padding: 22px;
-      border-radius: 30px;
-      background: linear-gradient(160deg, rgba(10, 34, 68, 0.96), rgba(45, 7, 24, 0.96));
-      border: 1.5px solid var(--aqua);
-      box-shadow: 0 0 55px rgba(0, 229, 255, 0.34);
-    }
-    .close-x {
-      position: sticky;
-      top: 0;
-      float: left;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, #ff1e56, #7a0624);
-      color: #fff;
-      font-size: 19px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(255, 30, 86, 0.5);
-    }
-
-    .dock { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 10px; z-index: 10; }
-    .ptt { width: 100%; padding: 17px; border-radius: 24px; font-size: 16px; font-weight: 900; touch-action: none; }
-    .ptt.live { color: #031512; background: linear-gradient(135deg, #00f5b8, #009688); box-shadow: 0 0 32px rgba(0, 245, 184, 0.75); }
-    .log { max-height: 112px; overflow-y: auto; font-size: 12px; color: var(--text-soft); background: rgba(3, 10, 24, 0.92); padding: 10px 13px; border-radius: 18px; border: 1px solid rgba(0, 229, 255, 0.25); }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <div class="bg-stage" aria-hidden="true">
-    <div class="plasma a"></div>
-    <div class="plasma b"></div>
-  </div>
-  <canvas id="waveCanvas"></canvas>
-
-  <div id="roundBanner" class="round-banner">ابدأ الجولة</div>
-
-  <section id="entryScreen" class="entry-screen">
-    <div class="entry-card">
-      <div style="text-align:center;">
-        <div class="app-icon-badge" aria-hidden="true">
-          <svg width="54" height="54" viewBox="0 0 128 128">
-            <defs>
-              <linearGradient id="aquaGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#00f5ff" />
-                <stop offset="100%" stop-color="#ff1e56" />
-              </linearGradient>
-            </defs>
-            <circle cx="64" cy="64" r="44" fill="none" stroke="url(#aquaGrad)" stroke-width="6" />
-            <path d="M64 22 C87 52, 95 69, 95 83 A31 31 0 0 1 33 83 C33 69, 41 52, 64 22 Z" fill="url(#aquaGrad)" />
-          </svg>
-        </div>
-        <h1 style="margin:0;font-size:28px;letter-spacing:0.5px;">MAFIA AQUA 2027</h1>
-        <p style="margin:6px 0 0;color:var(--text-soft);font-size:13.5px;">
-          أهلاً بك في الأعماق — صراع الأدوار السرية، التمويه، والحسم الصوتي.
-        </p>
-      </div>
-
-      <div class="roles-grid">
-        <div class="role-card">
-          <div class="role-glyph" id="glyphGodfather"></div>
-          <div>
-            <strong>العرّاب</strong>
-            <span>زعيم المافيا؛ يظهر بريئاً عند الفحص.</span>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="role-glyph" id="glyphMafia"></div>
-          <div>
-            <strong>المافيا</strong>
-            <span>فريق من لاعبين في كل جولة لتصفية المدينة.</span>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="role-glyph" id="glyphSniper"></div>
-          <div>
-            <strong>القناص</strong>
-            <span>رصاصة واحدة حاسمة خلال الليل.</span>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="role-glyph" id="glyphDoctor"></div>
-          <div>
-            <strong>الطبيب</strong>
-            <span>حماية لاعب واحد كل ليلة من الهجوم.</span>
-          </div>
-        </div>
-        <div class="role-card citizen-wide">
-          <div class="role-glyph" id="glyphCitizen"></div>
-          <div>
-            <strong>المواطنون</strong>
-            <span>أغلبية المدينة؛ يكشفون الأقنعة بالنقاش والتحليل والتصويت لإسقاط المافيا.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="rules-box">
-        <div class="rule-pill"><strong>قواعد الجولة:</strong> يتم اختيار <strong>2 مافيا</strong> عشوائياً في كل جولة، وتفوز المدينة بإقصائهم.</div>
-        <div class="rule-pill"><strong>التصويت:</strong> اختر مقعداً للتصويت أو استخدم «امتناع»، وفي التعادل تُفتح جولة حسم.</div>
-        <div class="rule-pill"><strong>المايك الفوري:</strong> اضغط واستمر للتحدث، وبمجرد رفع يدك يُغلق المايك فوراً.</div>
-      </div>
-
-      <button id="enterGameBtn" type="button" class="lux-btn" style="width:100%;padding:16px;font-size:16px;">ابدأ اللعب</button>
-    </div>
-  </section>
-
-  <div id=
+      position: fixed; top: 18%; left: 50%; transform: translate(-50%, -50%) scale(0.85); z-index: 60;
+      padding: 18px 34px; border-radius: 999px; font-size: 24px; font-weight: 900; color: #
+      
