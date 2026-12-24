@@ -14,6 +14,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout current game interface
+        uses: actions/checkout@v4
+        with:
+          repository: oskartr398-afk/mafia-voice-server
+          ref: main
+          path: game-source
+
+      - name: Prepare current game assets
+        run: |
+          set -e
+          mkdir -p www
+          cp -a game-source/public/. www/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("www/app.js")
+          s = p.read_text()
+          old = 'new WebSocket(proto + "//" + location.host)'
+          assert old in s, "WebSocket configuration changed"
+          p.write_text(s.replace(old, 'new WebSocket("wss://mafia-voice-server.onrender.com")'))
+          PY
+          node --check www/app.js
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
