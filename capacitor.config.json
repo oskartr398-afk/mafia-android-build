@@ -1,0 +1,9 @@
+{
+  "appId": "com.mafiavoice.app",
+  "appName": "مافيا الصوت",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-RENDER-URL.onrender.com",
+    "cleartext": false
+  }
+}
