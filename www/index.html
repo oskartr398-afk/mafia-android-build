@@ -340,7 +340,15 @@
 
     let ws = null, reconnectTimer = null, pingStart = 0, manualLeave = false;
     let micStream = null, camStream = null, recorder = null, talking = false;
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let audioCtx = null;
+function getAudioCtx() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+    
 
     document.querySelectorAll(".choice-btn").forEach((btn) => {
       btn.onclick = () => {
