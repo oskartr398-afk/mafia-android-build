@@ -24,7 +24,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
 
       - name: Install dependencies
         run: |
@@ -50,9 +49,10 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('capacitor.config.json', 'android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
+          save-always: true
 
       - name: Decode Release Keystore
         env:
@@ -130,7 +130,7 @@ jobs:
           set -e
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease --build-cache --parallel
+          ./gradlew assembleDebug bundleRelease --build-cache --parallel --no-daemon
 
       - name: Clean Keystore before Upload
         if: always()
