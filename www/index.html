@@ -5,26 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mafia Aqua 2027</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e5ff'/%3E%3Cstop offset='55%25' stop-color='%230077b6'/%3E%3Cstop offset='100%25' stop-color='%23ff1e56'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='%23040916'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M64 24 C86 52, 94 68, 94 82 A30 30 0 0 1 34 82 C34 68, 42 52, 64 24 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
-
   <style>
     :root {
       --bg: #030712;
       --aqua: #00e5ff;
-      --aqua-deep: #0077b6;
       --crimson: #ff1e56;
       --gold: #ffcf56;
       --ok: #00f5b8;
       --text: #f3fbff;
       --text-soft: #b8dce9;
-      --glass: rgba(8, 20, 44, 0.72);
+      --glass: rgba(8, 20, 44, 0.78);
       --line: rgba(0, 229, 255, 0.36);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -36,94 +30,54 @@
     }
 
     .bg-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.24), transparent 48%),
-        radial-gradient(circle at 85% 20%, rgba(255, 30, 86, 0.26), transparent 50%),
-        radial-gradient(circle at 50% 95%, rgba(0, 119, 182, 0.35), #030712 72%);
-    }
-
-    .plasma {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.55;
-      will-change: transform;
-    }
-    .plasma.a {
-      width: 80vw; height: 80vw; top: -24vw; right: -22vw;
-      background: conic-gradient(from 40deg, #00e5ff, #005f99, #ff1e56, #00e5ff);
-      animation: orbitA 18s ease-in-out infinite alternate;
-    }
-    .plasma.b {
-      width: 76vw; height: 76vw; bottom: -26vw; left: -22vw;
-      background: conic-gradient(from 210deg, #ff1e56, #4a041d, #00b4d8, #ff1e56);
-      animation: orbitB 22s ease-in-out infinite alternate;
-    }
-    @keyframes orbitA {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-      100% { transform: translate3d(-10vw, 12vh, 0) rotate(45deg) scale(1.1); }
-    }
-    @keyframes orbitB {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-      100% { transform: translate3d(12vw, -10vh, 0) rotate(-40deg) scale(1.12); }
-    }
-
-    #waveCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 1; pointer-events: none;
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(255, 30, 86, 0.24), transparent 50%),
+        radial-gradient(circle at 50% 95%, rgba(0, 119, 182, 0.32), #030712 72%);
     }
 
     .entry-screen {
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center;
-      padding: 18px;
-      background: rgba(3, 7, 18, 0.72);
-      backdrop-filter: blur(22px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      padding: 16px;
+      background: rgba(3, 7, 18, 0.85);
+      backdrop-filter: blur(20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .entry-screen.hide {
-      opacity: 0; transform: scale(1.04); pointer-events: none;
-    }
+    .entry-screen.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .entry-card {
-      width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto;
-      padding: 24px 20px; border-radius: 32px;
-      background: linear-gradient(165deg, rgba(11, 29, 62, 0.86), rgba(34, 8, 24, 0.78) 60%, rgba(4, 11, 24, 0.94));
-      border: 1.5px solid rgba(0, 229, 255, 0.45);
-      box-shadow: 0 0 60px rgba(0, 229, 255, 0.2), 0 24px 70px rgba(0, 0, 0, 0.85);
+      width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto;
+      padding: 22px 18px; border-radius: 28px;
+      background: linear-gradient(165deg, rgba(11, 29, 62, 0.92), rgba(34, 8, 24, 0.86));
+      border: 1.5px solid rgba(0, 229, 255, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
     }
 
     .app-icon-badge {
-      width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 26px;
-      display: grid; place-items: center; font-size: 36px;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 30, 86, 0.22));
+      width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 22px;
+      display: grid; place-items: center; font-size: 32px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(255, 30, 86, 0.25));
       border: 1.5px solid rgba(0, 229, 255, 0.6);
     }
 
-    .roles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-    .role-card {
-      display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 20px;
-      background: linear-gradient(155deg, rgba(0, 229, 255, 0.16), rgba(255, 30, 86, 0.14), rgba(5, 13, 28, 0.9));
-      border: 1px solid rgba(0, 229, 255, 0.34);
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--text-soft); margin-bottom: 6px; font-weight: 700; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 16px;
+      border: 1px solid rgba(0, 229, 255, 0.38); background: rgba(4, 13, 29, 0.94);
+      color: var(--text); font-size: 14.5px; outline: none; font-family: inherit;
     }
-    .role-card.citizen-wide { grid-column: 1 / -1; }
-    .role-glyph {
-      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 14px;
-      display: grid; place-items: center;
-      background: rgba(3, 12, 26, 0.85); border: 1px solid rgba(0, 229, 255, 0.45);
-    }
-    .role-card strong { display: block; font-size: 14px; color: var(--gold); margin-bottom: 3px; }
-    .role-card span { font-size: 12px; color: var(--text-soft); line-height: 1.45; }
 
-    .rules-box { display: grid; gap: 8px; margin: 12px 0 18px; }
-    .rule-pill {
-      padding: 10px 13px; border-radius: 18px; font-size: 12.5px; color: var(--text);
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(255, 30, 86, 0.08));
-      border: 1px solid rgba(0, 229, 255, 0.28);
+    .seat-count-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    }
+    .count-btn {
+      padding: 10px 4px; border-radius: 14px; border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(4, 18, 40, 0.9); color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .count-btn.active {
+      background: linear-gradient(135deg, #00f5ff, #0096c7); color: #031220; border-color: #b5fbff;
     }
 
     .app {
@@ -132,94 +86,91 @@
     }
 
     .glass {
-      background: var(--glass); border: 1px solid var(--line); border-radius: 28px;
-      padding: 16px; backdrop-filter: blur(20px);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      background: var(--glass); border: 1px solid var(--line); border-radius: 24px;
+      padding: 14px; backdrop-filter: blur(18px);
     }
 
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 24px; gap: 10px; flex-wrap: wrap; }
-    .status-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-left: 8px; background: var(--crimson); box-shadow: 0 0 14px var(--crimson); }
-    .status-dot.online { background: var(--ok); box-shadow: 0 0 16px var(--ok); }
-    .status-dot.connecting { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 6px; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 12px; color: var(--text-soft); margin-bottom: 6px; font-weight: 700; }
-    input {
-      width: 100%; padding: 12px 14px; border-radius: 18px;
-      border: 1px solid rgba(0, 229, 255, 0.36); background: rgba(4, 13, 29, 0.9);
-      color: var(--text); font-size: 14.5px; outline: none;
-    }
 
     .lux-btn {
-      position: relative; overflow: hidden;
-      border: 1px solid rgba(0, 229, 255, 0.55); border-radius: 20px; padding: 12px 16px;
-      font-size: 14px; font-weight: 900; cursor: pointer; color: #031220;
-      background: linear-gradient(135deg, #00f5ff, #0077b6 55%, #00b4d8);
-      transition: transform 0.16s ease;
+      border: 1px solid rgba(0, 229, 255, 0.55); border-radius: 18px; padding: 11px 14px;
+      font-size: 13.5px; font-weight: 900; cursor: pointer; color: #031220;
+      background: linear-gradient(135deg, #00f5ff, #0077b6 60%, #00b4d8);
+      font-family: inherit;
     }
     .lux-btn:active { transform: scale(0.96); }
-    .lux-btn.aqua-glass { color: var(--text); background: linear-gradient(145deg, rgba(0, 229, 255, 0.24), rgba(6, 24, 52, 0.92)); }
-    .lux-btn.crimson { color: #fff; border-color: rgba(255, 30, 86, 0.75); background: linear-gradient(135deg, #ff1e56, #8d082b); }
+    .lux-btn.aqua-glass { color: var(--text); background: rgba(0, 229, 255, 0.14); }
     .lux-btn.gold { color: #160e02; border-color: rgba(255, 207, 86, 0.85); background: linear-gradient(135deg, #ffe07d, #d97706); }
 
     .aqua-switch {
       position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
-      border-radius: 18px; background: rgba(3, 12, 26, 0.94);
+      border-radius: 16px; background: rgba(3, 12, 26, 0.94);
       border: 1px solid rgba(0, 229, 255, 0.45); overflow: hidden;
     }
     .switch-thumb {
       position: absolute; top: 4px; bottom: 4px; right: 4px; width: calc(50% - 4px);
-      border-radius: 14px; background: linear-gradient(135deg, #00f5d4, #0096c7);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+      border-radius: 12px; background: linear-gradient(135deg, #00f5d4, #0096c7);
+      transition: transform 0.25s ease; pointer-events: none;
     }
     .aqua-switch.secret .switch-thumb { transform: translateX(-100%); }
-    .switch-opt { position: relative; z-index: 1; border: 0; background: transparent; color: var(--text-soft); font-weight: 900; font-size: 12.5px; padding: 10px 6px; cursor: pointer; }
+    .switch-opt { position: relative; z-index: 1; border: 0; background: transparent; color: var(--text-soft); font-weight: 900; font-size: 12.5px; padding: 8px 4px; cursor: pointer; }
     .switch-opt.active { color: #021220; }
 
-    .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+    .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .phase-btn {
-      border: 1px solid rgba(0, 229, 255, 0.38); border-radius: 16px; padding: 9px 6px;
-      background: linear-gradient(160deg, rgba(0, 229, 255, 0.16), rgba(4, 18, 40, 0.92));
-      color: var(--text); font-size: 12px; font-weight: 900; cursor: pointer;
+      border: 1px solid rgba(0, 229, 255, 0.38); border-radius: 14px; padding: 9px 4px;
+      background: rgba(4, 18, 40, 0.9); color: var(--text); font-size: 12px; font-weight: 900; cursor: pointer;
     }
     .phase-btn.active { color: #031220; background: linear-gradient(135deg, #00f5ff, #0096c7); }
 
     .arena {
-      position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1; margin: 16px auto 8px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.2), rgba(255, 30, 86, 0.16), rgba(3, 10, 24, 0.95) 75%);
+      position: relative; width: 100%; max-width: 460px; aspect-ratio: 1 / 1; margin: 12px auto 8px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.16), rgba(255, 30, 86, 0.14), rgba(3, 10, 24, 0.95) 75%);
       border: 2px solid rgba(0, 229, 255, 0.46);
     }
     .arena-core {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 39%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px;
+      width: 36%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px;
       background: rgba(4, 15, 34, 0.94); border: 1.5px solid rgba(0, 229, 255, 0.45);
     }
 
     .seat {
-      position: absolute; width: 82px; height: 82px; margin: -41px; z-index: 4; border-radius: 50%; overflow: hidden; cursor: pointer;
-      border: 2px solid rgba(0, 229, 255, 0.55); background: linear-gradient(160deg, rgba(10, 36, 72, 0.96), rgba(32, 7, 22, 0.94));
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: absolute; width: 70px; height: 70px; margin: -35px; z-index: 4; border-radius: 50%; overflow: hidden; cursor: pointer;
+      border: 2px solid rgba(0, 229, 255, 0.65); background: linear-gradient(160deg, rgba(10, 36, 72, 0.96), rgba(32, 7, 22, 0.94));
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0;
     }
     .seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 207, 86, 0.55); }
-    .seat.dead { opacity: 0.35; filter: saturate(0.2); }
-    .seat .tag { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: rgba(2, 8, 18, 0.78); }
-    .seat .votes { font-size: 9.5px; font-weight: 900; color: var(--gold); margin-top: 2px; }
+    .seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .seat .tag { position: relative; z-index: 2; font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(2, 8, 18, 0.88); color: #ffffff; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .seat .votes { position: relative; z-index: 2; font-size: 9.5px; font-weight: 900; color: var(--gold); margin-top: 2px; text-shadow: 0 1px 2px #000; }
 
-    .cam-bar { margin-top: 10px; border-radius: 22px; border: 1px solid rgba(0, 229, 255, 0.42); background: rgba(4, 14, 30, 0.92); display: flex; align-items: center; gap: 12px; padding: 9px 12px; }
-    .cam-bar video { width: 104px; height: 76px; border-radius: 16px; object-fit: cover; transform: scaleX(-1); background: #000; }
+    .cam-bar {
+      margin-top: 10px; border-radius: 20px; border: 1px solid rgba(0, 229, 255, 0.42);
+      background: rgba(4, 14, 30, 0.92); display: flex; align-items: center; gap: 10px; padding: 10px; flex-wrap: wrap;
+    }
+    .cam-preview {
+      width: 72px; height: 72px; border-radius: 16px; overflow: hidden; background: #071326;
+      border: 1px solid rgba(0, 229, 255, 0.35); display: grid; place-items: center; font-size: 24px;
+    }
+    .cam-preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+    .cam-preview.active video { display: block; }
+    .cam-preview.active span { display: none; }
 
     .night-veil {
       position: absolute; inset: 0; z-index: 15; border-radius: 50%;
       display: none; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 22px;
-      background: radial-gradient(circle, rgba(4, 10, 24, 0.97), rgba(107, 9, 38, 0.98));
+      background: radial-gradient(circle, rgba(4, 10, 24, 0.95), rgba(107, 9, 38, 0.96));
     }
     .night-veil.show { display: flex; }
 
     .round-banner {
       position: fixed; top: 18%; left: 50%; transform: translate(-50%, -50%) scale(0.9); z-index: 60;
-      padding: 14px 28px; border-radius: 999px; font-size: 20px; font-weight: 900;
+      padding: 12px 26px; border-radius: 999px; font-size: 18px; font-weight: 900;
       color: #031220; background: linear-gradient(135deg, var(--aqua), var(--gold));
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
     }
@@ -227,31 +178,42 @@
   </style>
 </head>
 <body>
-  <div class="bg-stage">
-    <div class="plasma a"></div>
-    <div class="plasma b"></div>
-  </div>
-  <canvas id="waveCanvas"></canvas>
+  <div class="bg-stage"></div>
 
   <div class="entry-screen" id="entryScreen">
     <div class="entry-card">
       <div class="app-icon-badge">🌊</div>
-      <h2 style="text-align:center;margin:0 0 6px;">Mafia Aqua 2027</h2>
-      <p style="text-align:center;color:var(--text-soft);margin:0 0 14px;font-size:13.5px;">نسخة تجريبية محلية للواجهة والمراحل</p>
+      <h2 style="text-align:center;margin:0 0 4px;">Mafia Aqua 2027</h2>
+      <p style="text-align:center;color:var(--text-soft);margin:0 0 16px;font-size:13px;">اختر السيرفر وعدد المقاعد قبل الدخول</p>
 
-      <div class="roles-grid">
-        <div class="role-card"><div class="role-glyph">🔫</div><div><strong>المافيا</strong><span>تختار هدفاً ليلاً.</span></div></div>
-        <div class="role-card"><div class="role-glyph">🩺</div><div><strong>الطبيب</strong><span>تحمي لاعباً كل ليلة.</span></div></div>
-        <div class="role-card"><div class="role-glyph">🔎</div><div><strong>المحقق</strong><span>تكشف هوية لاعب.</span></div></div>
-        <div class="role-card"><div class="role-glyph">🎭</div><div><strong>المحتال</strong><span>تُربك التصويت.</span></div></div>
-        <div class="role-card citizen-wide"><div class="role-glyph">🏙️</div><div><strong>المواطنون</strong><span>يناقشون نهاراً ويصوتون لإخراج المشتبه به.</span></div></div>
+      <div class="form-group">
+        <label for="entryName">اسم اللاعب</label>
+        <input id="entryName" value="لاعب 1" />
       </div>
 
-      <div class="rules-box">
-        <div class="rule-pill">الوضع الحالي يعمل محلياً في المتصفح (بدون ربط WebRTC/WebSocket بعد).</div>
+      <div class="form-group">
+        <label for="serverSelect">السيرفر / المنطقة</label>
+        <select id="serverSelect">
+          <option value="DXB-01">دبي (DXB-01) — سريع</option>
+          <option value="RUH-02">الرياض (RUH-02)</option>
+          <option value="AMM-03">عمّان (AMM-03)</option>
+          <option value="CAI-04">القاهرة (CAI-04)</option>
+          <option value="EU-05">أوروبا (EU-05)</option>
+        </select>
       </div>
 
-      <button class="lux-btn" style="width:100%;" id="enterBtn">دخول اللعبة</button>
+      <div class="form-group">
+        <label>عدد المقاعد (اللاعبين)</label>
+        <div class="seat-count-row" id="seatCountRow">
+          <button type="button" class="count-btn" data-count="4">4</button>
+          <button type="button" class="count-btn active" data-count="6">6</button>
+          <button type="button" class="count-btn" data-count="8">8</button>
+          <button type="button" class="count-btn" data-count="10">10</button>
+          <button type="button" class="count-btn" data-count="12">12</button>
+        </div>
+      </div>
+
+      <button class="lux-btn" style="width:100%;margin-top:8px;padding:14px;" id="enterBtn">دخول الغرفة</button>
     </div>
   </div>
 
@@ -259,8 +221,11 @@
 
   <main class="app">
     <header class="glass topbar">
-      <div><span class="status-dot online"></span><strong>Mafia Aqua 2027</strong></div>
-      <div id="roomInfo" style="color:var(--text-soft);font-size:13px;">الغرفة: AQUA-01</div>
+      <div><span class="status-dot"></span><strong>Mafia Aqua 2027</strong></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="roomInfo" style="color:var(--text-soft);font-size:12.5px;">السيرفر: DXB-01</span>
+        <button class="lux-btn aqua-glass" style="padding:6px 10px;font-size:11.5px;" id="openLobbyBtn" type="button">الإعدادات</button>
+      </div>
     </header>
 
     <section class="glass">
@@ -279,7 +244,7 @@
         </div>
       </div>
 
-      <div class="phase-bar" id="phaseBar">
+      <div class="phase-bar">
         <button class="phase-btn active" data-phase="الانتظار">الانتظار</button>
         <button class="phase-btn" data-phase="الليل">الليل</button>
         <button class="phase-btn" data-phase="النهار">النهار</button>
@@ -290,8 +255,8 @@
     <section class="glass">
       <div class="arena" id="arena">
         <div class="arena-core">
-          <strong id="phaseTitle">الانتظار</strong>
-          <small id="selectedLabel" style="color:var(--text-soft);margin-top:4px;">اختر مقعداً</small>
+          <strong id="phaseTitle" style="font-size:15px;">الانتظار</strong>
+          <small id="selectedLabel" style="color:var(--text-soft);margin-top:4px;font-size:11.5px;">المحدد: لاعب 1</small>
         </div>
         <div class="night-veil" id="nightVeil">
           <strong>حلّ الليل</strong>
@@ -300,24 +265,56 @@
       </div>
 
       <div class="cam-bar">
-        <video id="localVideo" autoplay muted playsinline></video>
-        <div style="flex:1;">
-          <div style="font-size:13px;font-weight:700;">الكاميرا المحلية</div>
-          <div id="camStatus" style="font-size:12px;color:var(--text-soft);">متوقفة</div>
+        <div class="cam-preview" id="camPreview">
+          <span>📷</span>
+          <video id="localVideo" autoplay muted playsinline></video>
         </div>
-        <button class="lux-btn aqua-glass" id="toggleCamBtn" type="button">تشغيل الكاميرا</button>
+        <div style="flex:1;min-width:120px;">
+          <div style="font-size:13px;font-weight:700;">الكاميرا المحلية</div>
+          <div id="camStatus" style="font-size:11.5px;color:var(--text-soft);">متوقفة</div>
+        </div>
+        <button class="lux-btn aqua-glass" id="toggleCamBtn" type="button">تشغيل</button>
         <button class="lux-btn gold" id="voteBtn" type="button">تصويت</button>
       </div>
     </section>
   </main>
 
   <script>
-    const players = Array.from({ length: 6 }, (_, i) => ({
-      id: i + 1,
-      name: `لاعب ${i + 1}`,
-      votes: 0,
-      alive: true
-    }));
+    // ===== مؤثرات صوتية مدمجة (Web Audio API) =====
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch {}
+    }
+
+    const sfx = {
+      click: () => playTone(560, 0.08, 'triangle', 0.1),
+      vote: () => { playTone(440, 0.1, 'sine', 0.12); setTimeout(() => playTone(660, 0.14, 'sine', 0.12), 70); },
+      night: () => { playTone(220, 0.35, 'sine', 0.12); setTimeout(() => playTone(165, 0.45, 'triangle', 0.12), 180); },
+      day: () => { playTone(420, 0.2, 'sine', 0.12); setTimeout(() => playTone(560, 0.28, 'sine', 0.12), 140); },
+      enter: () => { playTone(380, 0.12, 'triangle', 0.12); setTimeout(() => playTone(520, 0.18, 'triangle', 0.12), 90); setTimeout(() => playTone(760, 0.25, 'sine', 0.12), 180); }
+    };
+
+    // ===== الحالة =====
+    let seatCount = 6;
+    let players = [];
     let selectedId = 1;
     let stream = null;
 
@@ -326,16 +323,28 @@
     const phaseTitle = document.getElementById('phaseTitle');
     const nightVeil = document.getElementById('nightVeil');
     const roundBanner = document.getElementById('roundBanner');
+    const entryScreen = document.getElementById('entryScreen');
+
+    function initPlayers(count) {
+      const myName = document.getElementById('playerName').value.trim() || 'لاعب 1';
+      players = Array.from({ length: count }, (_, i) => ({
+        id: i + 1,
+        name: i === 0 ? myName : `لاعب ${i + 1}`,
+        votes: 0
+      }));
+      selectedId = 1;
+      renderSeats();
+    }
 
     function showBanner(text) {
       roundBanner.textContent = text;
       roundBanner.classList.add('show');
-      setTimeout(() => roundBanner.classList.remove('show'), 1400);
+      setTimeout(() => roundBanner.classList.remove('show'), 1300);
     }
 
     function renderSeats() {
       arena.querySelectorAll('.seat').forEach(el => el.remove());
-      const radius = 40;
+      const radius = 41;
       players.forEach((p, idx) => {
         const angle = (idx / players.length) * Math.PI * 2 - Math.PI / 2;
         const x = 50 + radius * Math.cos(angle);
@@ -343,23 +352,56 @@
 
         const seat = document.createElement('button');
         seat.type = 'button';
-        seat.className = `seat ${p.id === selectedId ? 'selected' : ''} ${!p.alive ? 'dead' : ''}`;
+        seat.className = `seat ${p.id === selectedId ? 'selected' : ''}`;
         seat.style.left = `${x}%`;
         seat.style.top = `${y}%`;
-        seat.innerHTML = `<span class="tag">${p.name}</span><span class="votes">أصوات: ${p.votes}</span>`;
+
+        // عرض الكاميرا داخل المقعد الأول إن كانت تعمل
+        const camHtml = (p.id === 1 && stream) ? `<video autoplay muted playsinline id="seatVideo1"></video>` : '';
+        seat.innerHTML = `${camHtml}<span class="tag">${p.name}</span><span class="votes">أصوات: ${p.votes}</span>`;
         seat.onclick = () => {
+          sfx.click();
           selectedId = p.id;
           selectedLabel.textContent = `المحدد: ${p.name}`;
           renderSeats();
         };
         arena.appendChild(seat);
+
+        if (p.id === 1 && stream) {
+          const sv = seat.querySelector('#seatVideo1');
+          if (sv) sv.srcObject = stream;
+        }
       });
     }
 
+    // أزرار عدد المقاعد في واجهة البداية
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      btn.onclick = () => {
+        sfx.click();
+        document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        seatCount = Number(btn.dataset.count);
+      };
+    });
+
+    // دخول الغرفة
     document.getElementById('enterBtn').onclick = () => {
-      document.getElementById('entryScreen').classList.add('hide');
+      sfx.enter();
+      const name = document.getElementById('entryName').value.trim() || 'لاعب 1';
+      const server = document.getElementById('serverSelect').value;
+      document.getElementById('playerName').value = name;
+      document.getElementById('roomInfo').textContent = `السيرفر: ${server}`;
+      initPlayers(seatCount);
+      entryScreen.classList.add('hide');
+      showBanner(`تم الدخول (${seatCount} مقاعد)`);
     };
 
+    document.getElementById('openLobbyBtn').onclick = () => {
+      sfx.click();
+      entryScreen.classList.remove('hide');
+    };
+
+    // المراحل
     document.querySelectorAll('.phase-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
@@ -367,54 +409,66 @@
         const phase = btn.dataset.phase;
         phaseTitle.textContent = phase;
         nightVeil.classList.toggle('show', phase === 'الليل');
+        if (phase === 'الليل') sfx.night();
+        else if (phase === 'النهار') sfx.day();
+        else sfx.click();
         showBanner(phase);
       };
     });
 
+    // وضع التصويت
     const voteSwitch = document.getElementById('voteSwitch');
     voteSwitch.querySelectorAll('.switch-opt').forEach(opt => {
       opt.onclick = () => {
+        sfx.click();
         voteSwitch.querySelectorAll('.switch-opt').forEach(o => o.classList.remove('active'));
         opt.classList.add('active');
         voteSwitch.classList.toggle('secret', opt.dataset.mode === 'secret');
       };
     });
 
+    // التصويت
     document.getElementById('voteBtn').onclick = () => {
       const target = players.find(p => p.id === selectedId);
-      if (!target || !target.alive) return;
+      if (!target) return;
+      sfx.vote();
       target.votes += 1;
       renderSeats();
     };
 
+    // الكاميرا
     document.getElementById('toggleCamBtn').onclick = async (e) => {
+      sfx.click();
       const video = document.getElementById('localVideo');
+      const preview = document.getElementById('camPreview');
       const status = document.getElementById('camStatus');
+
       if (stream) {
         stream.getTracks().forEach(t => t.stop());
         stream = null;
         video.srcObject = null;
+        preview.classList.remove('active');
         status.textContent = 'متوقفة';
-        e.target.textContent = 'تشغيل الكاميرا';
+        e.target.textContent = 'تشغيل';
+        renderSeats();
         return;
       }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'المتصفح/التطبيق لا يدعم الكاميرا';
+        return;
+      }
+
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
         video.srcObject = stream;
+        preview.classList.add('active');
         status.textContent = 'تعمل';
-        e.target.textContent = 'إيقاف الكاميرا';
-      } catch {
-        status.textContent = 'تعذر الوصول للكاميرا';
+        e.target.textContent = 'إيقاف';
+        renderSeats();
+      } catch (err) {
+        status.textContent = 'لا يوجد إذن كاميرا في التطبيق';
       }
     };
 
-    document.getElementById('playerName').oninput = (e) => {
-      players[0].name = e.target.value.trim() || 'لاعب 1';
-      renderSeats();
-    };
-
-    renderSeats();
-  </script>
-</body>
-</html>
-
+    document.getElementById('playerName').oninput = (e
