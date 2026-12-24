@@ -64,8 +64,16 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
-          mkdir -p android/app
-          echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
+          mkdir -p android/app android/app/app
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
+            cp android/app/release.keystore android/release.keystore
+            cp android/app/release.keystore android/app/app/release.keystore
+            ls -lh android/app/release.keystore android/release.keystore android/app/app/release.keystore
+          else
+            echo "ERROR: ANDROID_KEYSTORE_B64 secret is empty or missing"
+            exit 1
+          fi
 
       - name: Build AAB and APK
         env:
@@ -75,7 +83,7 @@ jobs:
         run: |
           cd android
           ./gradlew assembleDebug bundleRelease \
-            -Pandroid.injected.signing.store.file=app/release.keystore \
+            -Pandroid.injected.signing.store.file=release.keystore \
             -Pandroid.injected.signing.store.password="$STORE_PASS" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASS"
