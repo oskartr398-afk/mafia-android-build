@@ -34,14 +34,31 @@ jobs:
             npm install
           fi
 
-      - name: Ensure Capacitor Android platform exists
+      - name: Ensure Capacitor Android platform exists & sync web assets
         run: |
           set -e
           if [ ! -d android ]; then
             npm install --no-save @capacitor/android@6 @capacitor/core@6 @capacitor/cli@6
             npx cap add android
           fi
+
+          mkdir -p android/app/src/main/assets/public
+          if [ -f www/index.html ]; then
+            mkdir -p www
+            cp -f www/index.html android/app/src/main/assets/public/index.html
+          elif [ -f public/index.html ]; then
+            mkdir -p www
+            cp -f public/index.html www/index.html
+            cp -f public/index.html android/app/src/main/assets/public/index.html
+          elif [ -f index.html ]; then
+            mkdir -p www
+            cp -f index.html www/index.html
+            cp -f index.html android/app/src/main/assets/public/index.html
+          fi
+
+          npx cap copy android
           npx cap sync android
+          ls -la android/app/src/main/assets/public/
 
       - name: Cache Gradle packages & wrapper
         uses: actions/cache@v4
@@ -130,7 +147,11 @@ jobs:
           set -e
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease --build-cache --parallel --no-daemon
+          ./gradlew assembleDebug bundleRelease \
+            --rerun-tasks \
+            --build-cache \
+            --parallel \
+            --no-daemon
 
       - name: Clean Keystore before Upload
         if: always()
