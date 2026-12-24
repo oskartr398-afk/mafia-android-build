@@ -6,14 +6,14 @@
   <title>Mafia Aqua 2027</title>
   <style>
     :root {
-      --bg: #020610;
+      --bg: #020611;
       --water-1: #00d4ff;
-      --water-2: #023e8a;
+      --water-2: #0077b6;
       --crimson: #ff2a55;
-      --panel: rgba(6, 18, 38, 0.78);
-      --border: rgba(0, 212, 255, 0.25);
+      --panel: rgba(6, 18, 38, 0.76);
+      --border: rgba(0, 212, 255, 0.28);
       --text: #effaff;
-      --muted: #98bdd4;
+      --muted: #9ec5dc;
       --gold: #ffd166;
       --ok: #06d6a0;
     }
@@ -25,71 +25,60 @@
       color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* أضواء مائية ناعمة متحركة في الخلفية */
+    /* خلفية ألوان مائية ناعمة وسلسة (أزرق غامق + أحمر) */
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-      background: linear-gradient(180deg, #030b18 0%, #020610 100%);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(0, 119, 182, 0.34), transparent 52%),
+        radial-gradient(circle at 86% 24%, rgba(255, 42, 85, 0.24), transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(3, 62, 138, 0.36), #020611 72%);
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(78px); opacity: 0.42;
+      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.45;
       will-change: transform;
     }
     .orb.blue {
-      width: 78vw; height: 78vw; top: -18vw; right: -20vw;
-      background: radial-gradient(circle, #0077b6 0%, #031d44 70%, transparent 100%);
-      animation: driftBlue 14s ease-in-out infinite alternate;
+      width: 82vw; height: 82vw; top: -20vw; right: -22vw;
+      background: radial-gradient(circle, #0096c7 0%, #031d44 68%, transparent 100%);
+      animation: driftA 16s ease-in-out infinite alternate;
     }
     .orb.crimson {
-      width: 72vw; height: 72vw; bottom: -22vw; left: -18vw;
-      background: radial-gradient(circle, rgba(255, 42, 85, 0.72) 0%, rgba(92, 11, 34, 0.45) 65%, transparent 100%);
-      animation: driftCrimson 16s ease-in-out infinite alternate;
+      width: 76vw; height: 76vw; bottom: -22vw; left: -20vw;
+      background: radial-gradient(circle, rgba(255, 42, 85, 0.65) 0%, rgba(92, 11, 34, 0.35) 68%, transparent 100%);
+      animation: driftB 18s ease-in-out infinite alternate;
     }
-    .orb.mid {
-      width: 56vw; height: 56vw; top: 34%; left: 22%;
-      background: radial-gradient(circle, rgba(0, 180, 216, 0.35) 0%, rgba(255, 42, 85, 0.16) 55%, transparent 100%);
-      animation: driftMid 18s ease-in-out infinite alternate;
-    }
-    @keyframes driftBlue {
+    @keyframes driftA {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-12vw, 10vh, 0) scale(1.12); }
+      100% { transform: translate3d(-14vw, 12vh, 0) scale(1.12); }
     }
-    @keyframes driftCrimson {
+    @keyframes driftB {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(14vw, -12vh, 0) scale(1.15); }
-    }
-    @keyframes driftMid {
-      0% { transform: translate3d(-6vw, -4vh, 0) scale(0.95); }
-      100% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
     }
 
     #aquaCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 1; pointer-events: none; opacity: 0.75;
+      z-index: 1; pointer-events: none; opacity: 0.85;
     }
 
-    /* واجهة الدخول المائية */
-    @keyframes hidePortal6s {
-      0%, 98% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; pointer-events: none; }
-    }
+    /* بوابة الدخول + عداد 6 ثواني */
     .welcome {
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: rgba(2, 6, 14, 0.72); backdrop-filter: blur(10px);
+      background: rgba(2, 6, 14, 0.78); backdrop-filter: blur(12px);
       transition: opacity .35s ease, transform .35s ease;
     }
-    .welcome.auto-hide { animation: hidePortal6s 6s linear forwards; }
     .welcome.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .welcome-box {
       width: 100%; max-width: 510px; max-height: 92dvh; overflow-y: auto;
       padding: 24px; border-radius: 30px;
       background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,0.72);
+      backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,0.75);
     }
     .deck-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .deck-card {
       padding: 12px 8px; border-radius: 18px; text-align: center;
-      background: linear-gradient(160deg, rgba(0,180,216,0.18), rgba(255,42,85,0.12), rgba(4,14,28,0.92));
+      background: linear-gradient(160deg, rgba(0,180,216,0.18), rgba(255,42,85,0.14), rgba(4,14,28,0.92));
       border: 1px solid rgba(0,212,255,0.3); font-size: 12px; font-weight: 800;
     }
     .rules { display: grid; gap: 8px; margin: 12px 0 18px; font-size: 12.5px; color: var(--muted); }
@@ -99,12 +88,12 @@
     }
 
     .app {
-      position: relative; z-index: 2; max-width: 630px; margin: 0 auto;
-      padding: 14px; min-height: 100dvh; display: flex; flex-direction: column; gap: 12px;
+      position: relative; z-index: 2; max-width: 660px; margin: 0 auto;
+      padding: 12px; min-height: 100dvh; display: flex; flex-direction: column; gap: 12px;
     }
     .glass {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 26px; padding: 16px; backdrop-filter: blur(18px);
+      border-radius: 26px; padding: 15px; backdrop-filter: blur(18px);
       box-shadow: 0 18px 45px rgba(0,0,0,0.48);
     }
     .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 22px; gap: 8px; flex-wrap: wrap; }
@@ -114,36 +103,36 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, select {
+    input {
       width: 100%; padding: 11px 13px; border-radius: 16px;
-      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.86); color: var(--text); font-size: 14.5px;
+      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.88); color: var(--text); font-size: 14.5px;
     }
 
     /* مبدّل مائي لكشف الدور عند الموت */
     .aqua-toggle {
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
-      border-radius: 18px; background: rgba(2, 10, 22, 0.88);
-      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 18px; background: rgba(2, 10, 22, 0.9);
+      border: 1px solid rgba(0, 212, 255, 0.32);
     }
     .toggle-pill {
-      border: 0; border-radius: 14px; padding: 10px 6px; font-size: 12px; font-weight: 800;
+      border: 0; border-radius: 14px; padding: 10px 6px; font-size: 12.5px; font-weight: 800;
       color: var(--muted); background: transparent; cursor: pointer; white-space: nowrap;
       transition: all .2s ease;
     }
     .toggle-pill.active {
       color: #031524;
       background: linear-gradient(135deg, #72efdd, #0096c7);
-      box-shadow: 0 0 16px rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.45);
     }
 
     .choice-btn {
       padding: 11px; border-radius: 16px; border: 1px solid var(--border);
       background: rgba(0, 212, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer;
     }
-    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #effaff; border-color: #9beeff; }
+    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #031322; border-color: #9beeff; }
 
     .aqua-btn {
-      border: 0; border-radius: 18px; padding: 12px 14px; font-size: 14.5px; font-weight: 800;
+      border: 0; border-radius: 18px; padding: 12px 14px; font-size: 14px; font-weight: 800;
       color: #031322; cursor: pointer;
       background: linear-gradient(135deg, #48cae4, #0077b6);
       box-shadow: 0 10px 26px rgba(0, 150, 199, 0.32); transition: transform .14s ease, opacity .2s ease;
@@ -154,38 +143,67 @@
     .aqua-btn.crimson { background: linear-gradient(135deg, #ff2a55, #800f2f); color: #fff; }
     .aqua-btn.gold { background: linear-gradient(135deg, #ffd166, #d97706); color: #120c02; }
 
-    /* الطاولة الدائرية */
+    /* شريط مراحل مائي حديث (بديل قائمة أندرويد الرمادية) */
+    .phase-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .phase-pill {
+      border: 1px solid var(--border); border-radius: 14px; padding: 8px 6px;
+      background: rgba(4, 16, 34, 0.8); color: var(--muted); font-size: 11.5px; font-weight: 800;
+      cursor: pointer; text-align: center;
+    }
+    .phase-pill.active {
+      color: #031322; border-color: #9beeff;
+      background: linear-gradient(135deg, #48cae4, #00b4d8);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+    }
+
+    /* الطاولة الدائرية الكبيرة مع المقاعد */
     .arena {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 430px;
-      margin: 12px auto; border-radius: 50%; overflow: hidden;
-      background: radial-gradient(circle, rgba(0,180,216,0.16), rgba(107,15,38,0.14), rgba(2,10,22,0.92) 74%);
-      border: 1.5px solid rgba(0, 212, 255, 0.3);
+      position: relative; width: 100%; max-width: 490px; aspect-ratio: 1 / 1;
+      margin: 14px auto 6px; border-radius: 50%; overflow: visible;
+      background: radial-gradient(circle, rgba(0,180,216,0.18), rgba(255,42,85,0.12), rgba(2,10,22,0.92) 76%);
+      border: 2px solid rgba(0, 212, 255, 0.34);
+      box-shadow: inset 0 0 40px rgba(0, 150, 199, 0.22), 0 0 45px rgba(0, 0, 0, 0.6);
     }
     .arena-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 42%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
+      width: 38%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 10px; background: rgba(5, 18, 36, 0.92); border: 1px solid var(--border);
+      padding: 10px; background: rgba(5, 18, 36, 0.94); border: 1px solid var(--border);
     }
     .c-seat {
-      position: absolute; width: 72px; height: 72px; margin: -36px; z-index: 3;
+      position: absolute; width: 78px; height: 78px; margin: -39px; z-index: 4;
       border-radius: 50%; overflow: hidden; cursor: pointer;
-      background: rgba(8, 25, 48, 0.92); border: 2px solid var(--border);
+      background: linear-gradient(160deg, rgba(10, 32, 60, 0.95), rgba(4, 13, 28, 0.96));
+      border: 2px solid rgba(0, 212, 255, 0.45);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
       transition: transform .15s ease, border-color .2s ease;
     }
-    .c-seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,209,102,0.35); }
-    .c-seat.speaking { border-color: var(--ok); box-shadow: 0 0 22px rgba(6,214,160,0.75); }
-    .c-seat.dead { opacity: .35; filter: grayscale(1); }
-    .c-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.65); padding: 1px 6px; border-radius: 999px; }
-    .c-seat .vbadge { position: relative; z-index: 2; font-size: 9.5px; color: var(--gold); font-weight: 900; }
+    .c-seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,209,102,0.45); }
+    .c-seat.speaking { border-color: var(--ok); box-shadow: 0 0 22px rgba(6,214,160,0.85); }
+    .c-seat.dead { opacity: .38; filter: grayscale(1); }
+    .c-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .c-seat .label { position: relative; z-index: 2; font-size: 10.5px; font-weight: 800; background: rgba(0,0,0,0.68); padding: 2px 7px; border-radius: 999px; }
+    .c-seat .vbadge { position: relative; z-index: 2; font-size: 9.5px; color: var(--gold); font-weight: 900; margin-top: 2px; }
+
+    /* نافذة فيديو واضحة أسفل الطاولة عند تفعيل الكاميرا */
+    .cam-strip {
+      margin-top: 10px; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: rgba(2, 10, 22, 0.9);
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    }
+    .cam-strip video {
+      width: 96px; height: 72px; border-radius: 14px; object-fit: cover; transform: scaleX(-1);
+      background: #000;
+    }
 
     .night-veil {
       position: absolute; inset: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       padding: 20px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(2, 6, 15, 0.96), rgba(45, 7, 20, 0.99));
+      background: radial-gradient(circle, rgba(2, 6, 15, 0.96), rgba(65, 9, 26, 0.99));
       backdrop-filter: blur(12px);
     }
 
@@ -199,7 +217,7 @@
       border: 1.5px solid var(--water-1); box-shadow: 0 0 50px rgba(0,212,255,0.28);
     }
 
-    .dock { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 10px; }
+    .dock { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 10px; z-index: 10; }
     .ptt { width: 100%; padding: 17px; border-radius: 22px; font-size: 16.5px; font-weight: 900; touch-action: none; }
     .ptt.live { background: linear-gradient(135deg, var(--ok), #009688); color: #031512; }
     .log { max-height: 110px; overflow-y: auto; font-size: 11.5px; color: var(--muted); background: rgba(2,8,18,0.88); padding: 9px 12px; border-radius: 16px; border: 1px solid rgba(0,212,255,0.16); }
@@ -210,12 +228,11 @@
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb blue"></div>
     <div class="orb crimson"></div>
-    <div class="orb mid"></div>
   </div>
   <canvas id="aquaCanvas"></canvas>
 
-  <!-- واجهة الدخول المائية -->
-  <div id="welcomeScreen" class="welcome auto-hide">
+  <!-- بوابة الدخول + عداد 6 ثواني -->
+  <div id="welcomeScreen" class="welcome">
     <div class="welcome-box">
       <div style="text-align:center;">
         <svg width="70" height="70" viewBox="0 0 72 72">
@@ -240,13 +257,13 @@
         <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
       </div>
 
-      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;" onclick="(function(){var w=document.getElementById('welcomeScreen');if(w){w.classList.remove('auto-hide');w.classList.add('out');w.style.opacity='0';w.style.pointerEvents='none';setTimeout(function(){w.style.display='none';w.classList.add('hidden');},180);}})();">
+      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">
         دخول البوابة (<span id="welcomeCountdown">6</span>s)
       </button>
     </div>
   </div>
 
-  <!-- بطاقة الدور المنبثقة -->
+  <!-- بطاقة الدور -->
   <div id="roleModal" class="modal hidden">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:12px;color:var(--water-1);font-weight:800;">بطاقة السيرفر السرية</div>
@@ -306,10 +323,10 @@
           <input id="codeInput" placeholder="مثال: AQ82" maxlength="8" style="text-transform:uppercase;" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;" onclick="(function(){var l=document.getElementById('lobbyCard'),r=document.getElementById('roomCard'),d=document.getElementById('dock'),c=document.getElementById('roomCodeText'),inp=document.getElementById('codeInput');if(c)c.textContent=(inp&&inp.value.trim()?inp.value.trim().toUpperCase():'AQ82');if(l){l.classList.add('hidden');l.style.display='none';}if(r){r.classList.remove('hidden');r.style.display='block';}if(d){d.classList.remove('hidden');d.style.display='flex';}})();">دخول غرفة</button>
+          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
         </div>
       </div>
-      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;" onclick="(function(){var l=document.getElementById('lobbyCard'),r=document.getElementById('roomCard'),d=document.getElementById('dock'),c=document.getElementById('roomCodeText');if(c)c.textContent='AQ'+Math.floor(10+Math.random()*89);if(l){l.classList.add('hidden');l.style.display='none';}if(r){r.classList.remove('hidden');r.style.display='block';}if(d){d.classList.remove('hidden');d.style.display='flex';}})();">إنشاء غرفة جديدة</button>
+      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
       <div id="lobbyLog" class="log" style="margin-top:12px;">جاهز لإنشاء أو دخول غرفة...</div>
     </section>
 
@@ -317,22 +334,23 @@
     <section id="roomCard" class="glass hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span id="roomCodeText" style="font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:12px;background:rgba(0,212,255,0.14);">----</span>
+          <span id="roomCodeText" style="font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:12px;background:rgba(0,212,255,0.16);">----</span>
           <button id="copyBtn" type="button" class="aqua-btn ghost" style="padding:7px 11px;font-size:12px;">نسخ</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="dealBtn" type="button" class="aqua-btn" style="padding:8px 12px;font-size:12px;">توزيع الأدوار</button>
-          <select id="nightTurnSelect" style="width:auto;padding:7px 10px;font-size:12px;border-radius:12px;">
-            <option value="day">☀️ النهار</option>
-            <option value="mafia">🗡️ المافيا/العرّاب</option>
-            <option value="sniper">🎯 القناص</option>
-            <option value="doctor">🩺 الطبيب</option>
-          </select>
           <button id="resolveVoteBtn" type="button" class="aqua-btn gold" style="padding:8px 11px;font-size:12px;">حسم التصويت</button>
           <button id="endMatchBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">إنهاء</button>
-          <button id="camBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷</button>
+          <button id="camBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷 فيديو</button>
           <button id="leaveBtn" type="button" class="aqua-btn crimson" style="padding:8px 11px;font-size:12px;">خروج</button>
         </div>
+      </div>
+
+      <div class="phase-bar" id="phaseBar">
+        <button type="button" class="phase-pill active" data-channel="day">☀️ النهار</button>
+        <button type="button" class="phase-pill" data-channel="mafia">🗡️ المافيا</button>
+        <button type="button" class="phase-pill" data-channel="sniper">🎯 القناص</button>
+        <button type="button" class="phase-pill" data-channel="doctor">🩺 الطبيب</button>
       </div>
 
       <div class="arena" id="arena">
@@ -347,6 +365,14 @@
           <div style="font-size:38px;margin-bottom:8px;">🌙</div>
           <div id="veilTitle" style="font-size:17px;font-weight:900;color:#fff;">المدينة نائمة...</div>
           <div id="veilSub" style="font-size:12.5px;color:var(--muted);margin-top:6px;">الشاشة والمايك مقفلان حتى انتهاء الدور الليلي</div>
+        </div>
+      </div>
+
+      <div id="camStrip" class="cam-strip hidden">
+        <video id="localCamVideo" autoplay muted playsinline></video>
+        <div style="font-size:12px;color:var(--muted);">
+          <div style="color:var(--text);font-weight:800;">الكاميرا الأمامية مفعّلة</div>
+          <div>تظهر على مقعدك وفي المعاينة المحلية.</div>
         </div>
       </div>
     </section>
@@ -365,7 +391,4 @@
   <script>
     (function () {
       const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
-      const $ = (id) => document.getElementById(id);
-
-      function log(m) {
-        [$("logBox"), $("lobbyLog")].forEac
+      const $ = (
