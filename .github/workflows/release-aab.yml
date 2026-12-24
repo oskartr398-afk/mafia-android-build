@@ -1,6 +1,7 @@
 name: Build Signed AAB & Debug APK
 on:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +14,21 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          mkdir -p "$SDK_DIR/licenses"
+          for sdkmanager_bin in \
+            "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK_DIR/cmdline-tools/tools/bin/sdkmanager" \
+            "$SDK_DIR/tools/bin/sdkmanager"
+          do
+            if [ -x "$sdkmanager_bin" ]; then
+              yes | "$sdkmanager_bin" --sdk_root="$SDK_DIR" --licenses || true
+            fi
+          done
+
       - run: npm install
       - run: npx cap add android || true
       - run: |
@@ -29,12 +44,14 @@ jobs:
             fs.writeFileSync(p, xml);
           "
       - run: npx cap sync android
+
       - name: Decode Keystore
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
           echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
-      - name: Build AAB & APK
+
+      - name: Build AAB and APK
         env:
           STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -46,10 +63,7 @@ jobs:
             -Pandroid.injected.signing.store.password="$STORE_PASS" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASS"
+
       - uses: actions/upload-artifact@v4
-        with:
-          name: play-console-builds
-          path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/apk/debug/app-debug.apk
-            
+
+        
