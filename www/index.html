@@ -6,14 +6,16 @@
   <title>Mafia Aqua 2027</title>
   <style>
     :root {
-      --bg: #030812;
+      --bg: #020711;
       --water-1: #00d4ff;
-      --water-2: #0077b6;
+      --water-2: #023e8a;
+      --deep-blue: #041d3d;
       --crimson: #ff2a55;
-      --panel: rgba(7, 20, 40, 0.8);
-      --border: rgba(0, 212, 255, 0.24);
+      --crimson-dark: #6b0f26;
+      --panel: rgba(6, 18, 38, 0.82);
+      --border: rgba(0, 212, 255, 0.28);
       --text: #effaff;
-      --muted: #93b8cf;
+      --muted: #98bdd4;
       --gold: #ffd166;
       --ok: #06d6a0;
     }
@@ -21,45 +23,49 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; min-height: 100dvh; overflow-x: hidden;
-      background: radial-gradient(circle at 50% 0%, #0d2b4d, var(--bg) 68%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 42, 85, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(0, 119, 182, 0.34), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(107, 15, 38, 0.28), var(--bg) 72%);
       color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    #aquaCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #aquaCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
 
-    /* واجهة الدخول (Deep Aqua Portal) */
+    /* واجهة الدخول المائية */
     @keyframes hidePortal6s {
-      0%, 99% { opacity: 1; visibility: visible; }
+      0%, 98% { opacity: 1; visibility: visible; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
     .welcome {
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: radial-gradient(circle at 50% 25%, rgba(0, 212, 255, 0.16), rgba(2, 6, 14, 0.96) 72%);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255, 42, 85, 0.22), transparent 50%),
+        radial-gradient(circle at 75% 30%, rgba(0, 150, 199, 0.28), rgba(2, 6, 14, 0.94) 76%);
       transition: opacity .35s ease, transform .35s ease;
     }
-    .welcome.auto-hide {
-      animation: hidePortal6s 6s linear forwards;
-    }
+    .welcome.auto-hide { animation: hidePortal6s 6s linear forwards; }
     .welcome.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .welcome-box {
       width: 100%; max-width: 510px; max-height: 92dvh; overflow-y: auto;
       padding: 24px; border-radius: 30px;
       background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+      backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,0.75);
     }
-    .deck-preview {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0;
-    }
+    .deck-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .deck-card {
       padding: 12px 8px; border-radius: 18px; text-align: center;
-      background: linear-gradient(160deg, rgba(0,212,255,0.14), rgba(4,14,28,0.9));
-      border: 1px solid rgba(0,212,255,0.28); font-size: 12px; font-weight: 800;
+      background: linear-gradient(160deg, rgba(0,180,216,0.18), rgba(255,42,85,0.12), rgba(4,14,28,0.92));
+      border: 1px solid rgba(0,212,255,0.3); font-size: 12px; font-weight: 800;
     }
     .rules { display: grid; gap: 8px; margin: 12px 0 18px; font-size: 12.5px; color: var(--muted); }
     .rule-item {
       padding: 9px 12px; border-radius: 16px;
-      background: rgba(0, 212, 255, 0.07); border: 1px solid rgba(0, 212, 255, 0.16);
+      background: rgba(0, 212, 255, 0.08); border: 1px solid rgba(0, 212, 255, 0.18);
     }
 
     .app {
@@ -69,7 +75,7 @@
     .glass {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 26px; padding: 16px; backdrop-filter: blur(18px);
-      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.52);
     }
     .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 22px; gap: 8px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); display: inline-block; margin-left: 8px; }
@@ -77,41 +83,60 @@
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     input, select {
       width: 100%; padding: 11px 13px; border-radius: 16px;
-      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.88); color: var(--text); font-size: 14.5px;
+      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.9); color: var(--text); font-size: 14.5px;
+    }
+
+    /* مبدّل مائي فخم لكشف الدور عند الموت */
+    .aqua-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
+      border-radius: 18px; background: rgba(2, 10, 22, 0.88);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: inset 0 0 18px rgba(0, 212, 255, 0.1);
+    }
+    .toggle-pill {
+      border: 0; border-radius: 14px; padding: 9px 8px; font-size: 12.5px; font-weight: 800;
+      color: var(--muted); background: transparent; cursor: pointer;
+      transition: all .2s ease;
+    }
+    .toggle-pill.active {
+      color: #031524;
+      background: linear-gradient(135deg, #72efdd, #0096c7);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
     }
 
     .choice-btn {
       padding: 11px; border-radius: 16px; border: 1px solid var(--border);
       background: rgba(0, 212, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer;
     }
-    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #031322; border-color: #9beeff; }
+    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #effaff; border-color: #9beeff; }
 
     .aqua-btn {
       border: 0; border-radius: 18px; padding: 12px 14px; font-size: 14.5px; font-weight: 800;
-      color: #031322; cursor: pointer; background: linear-gradient(135deg, #48cae4, #0096c7);
-      box-shadow: 0 10px 26px rgba(0, 180, 216, 0.32); transition: transform .14s ease, opacity .2s ease;
+      color: #031322; cursor: pointer;
+      background: linear-gradient(135deg, #48cae4, #0077b6);
+      box-shadow: 0 10px 26px rgba(0, 150, 199, 0.34); transition: transform .14s ease, opacity .2s ease;
     }
     .aqua-btn:active { transform: scale(0.96); }
     .aqua-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .aqua-btn.ghost { background: rgba(0, 212, 255, 0.12); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
-    .aqua-btn.crimson { background: linear-gradient(135deg, #ff4d6d, #b5173b); color: #fff; }
+    .aqua-btn.ghost { background: rgba(0, 212, 255, 0.14); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+    .aqua-btn.crimson { background: linear-gradient(135deg, #ff2a55, #800f2f); color: #fff; }
     .aqua-btn.gold { background: linear-gradient(135deg, #ffd166, #d97706); color: #120c02; }
 
     /* الطاولة الدائرية */
     .arena {
       position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 430px;
       margin: 12px auto; border-radius: 50%; overflow: hidden;
-      background: radial-gradient(circle, rgba(0,212,255,0.14), rgba(2,10,22,0.9) 72%);
-      border: 1.5px solid rgba(0, 212, 255, 0.28);
+      background: radial-gradient(circle, rgba(0,180,216,0.16), rgba(107,15,38,0.14), rgba(2,10,22,0.92) 74%);
+      border: 1.5px solid rgba(0, 212, 255, 0.3);
     }
     .arena-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
       width: 42%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 10px; background: rgba(5, 18, 36, 0.9); border: 1px solid var(--border);
+      padding: 10px; background: rgba(5, 18, 36, 0.92); border: 1px solid var(--border);
     }
     .c-seat {
       position: absolute; width: 72px; height: 72px; margin: -36px; z-index: 3;
@@ -124,14 +149,14 @@
     .c-seat.speaking { border-color: var(--ok); box-shadow: 0 0 22px rgba(6,214,160,0.75); }
     .c-seat.dead { opacity: .35; filter: grayscale(1); }
     .c-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.6); padding: 1px 6px; border-radius: 999px; }
+    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.65); padding: 1px 6px; border-radius: 999px; }
     .c-seat .vbadge { position: relative; z-index: 2; font-size: 9.5px; color: var(--gold); font-weight: 900; }
 
     .night-veil {
       position: absolute; inset: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       padding: 20px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(2, 6, 15, 0.96), rgba(10, 4, 18, 0.99));
+      background: radial-gradient(circle, rgba(2, 6, 15, 0.96), rgba(45, 7, 20, 0.99));
       backdrop-filter: blur(12px);
     }
 
@@ -141,14 +166,14 @@
     }
     .modal-card {
       width: 100%; max-width: 420px; max-height: 86dvh; overflow-y: auto;
-      padding: 22px; border-radius: 28px; background: linear-gradient(160deg, #0b2442, #050c18);
-      border: 1.5px solid var(--water-1); box-shadow: 0 0 50px rgba(0,212,255,0.32);
+      padding: 22px; border-radius: 28px; background: linear-gradient(160deg, #0b2442, #260814 55%, #050c18);
+      border: 1.5px solid var(--water-1); box-shadow: 0 0 50px rgba(0,212,255,0.28);
     }
 
     .dock { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 10px; }
     .ptt { width: 100%; padding: 17px; border-radius: 22px; font-size: 16.5px; font-weight: 900; touch-action: none; }
     .ptt.live { background: linear-gradient(135deg, var(--ok), #009688); color: #031512; }
-    .log { max-height: 98px; overflow-y: auto; font-size: 11.5px; color: var(--muted); background: rgba(2,8,18,0.85); padding: 9px 12px; border-radius: 16px; }
+    .log { max-height: 110px; overflow-y: auto; font-size: 11.5px; color: var(--muted); background: rgba(2,8,18,0.88); padding: 9px 12px; border-radius: 16px; border: 1px solid rgba(0,212,255,0.16); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -160,7 +185,7 @@
     <div class="welcome-box">
       <div style="text-align:center;">
         <svg width="70" height="70" viewBox="0 0 72 72">
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#48cae4"/><stop offset="100%" stop-color="#ff2a55"/></linearGradient></defs>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00b4d8"/><stop offset="100%" stop-color="#ff2a55"/></linearGradient></defs>
           <circle cx="36" cy="36" r="32" fill="none" stroke="url(#g1)" stroke-width="3"/>
           <path d="M36 16 C48 31, 52 40, 52 46 A16 16 0 0 1 20 46 C20 40, 24 31, 36 16 Z" fill="url(#g1)"/>
         </svg>
@@ -219,18 +244,18 @@
 
     <!-- إعداد الغرفة -->
     <section id="lobbyCard" class="glass">
-      <h2 style="margin:0 0 8px;">إعداد الغرفة</h2>
-      <div class="grid-2" style="margin-bottom:10px;">
+      <h2 style="margin:0 0 10px;">إعداد الغرفة</h2>
+      <div class="grid-2" style="margin-bottom:12px;">
         <div>
           <label>اسم اللاعب</label>
           <input id="nameInput" value="Player1" />
         </div>
         <div>
           <label>كشف الدور عند الموت</label>
-          <select id="revealOnDeathSelect">
-            <option value="true">نعم (يُكشف الدور)</option>
-            <option value="false">لا (يبقى سرياً)</option>
-          </select>
+          <div class="aqua-toggle" role="group" aria-label="كشف الدور عند الموت">
+            <button type="button" id="revealYesBtn" class="toggle-pill active" data-reveal="true">💧 نعم مكشوف</button>
+            <button type="button" id="revealNoBtn" class="toggle-pill" data-reveal="false">🫧 لا سري</button>
+          </div>
         </div>
       </div>
 
@@ -251,6 +276,7 @@
         </div>
       </div>
       <button id="createBtn" type="button" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
+      <div id="lobbyLog" class="log" style="margin-top:12px;">جاهز لإنشاء أو دخول غرفة...</div>
     </section>
 
     <!-- الطاولة الدائرية -->
@@ -307,7 +333,21 @@
       const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
       const $ = (id) => document.getElementById(id);
 
-      // مؤقت 6 ثواني لإخفاء البوابة تلقائياً + إمكانية الدخول الفوري
+      function log(m) {
+        [$("logBox"), $("lobbyLog")].forEach((b) => {
+          if (!b) return;
+          const div = document.createElement("div");
+          div.textContent = m;
+          b.appendChild(div);
+          b.scrollTop = b.scrollHeight;
+        });
+      }
+
+      window.addEventListener("error", (ev) => {
+        log("خطأ JS: " + (ev.message || "غير معروف"));
+      });
+
+      // عداد 6 ثواني حقيقي للبوابة + إخفاء تلقائي
       let welcomeDone = false;
       function dismissWelcome(e) {
         if (e && e.cancelable) e.preventDefault();
@@ -331,83 +371,34 @@
         startBtn.addEventListener("touchend", dismissWelcome, { passive: false });
       }
 
-      let welcomeLeft = 6;
       const cdEl = $("welcomeCountdown");
+      const welcomeStartedAt = Date.now();
       const welcomeTimer = setInterval(() => {
-        welcomeLeft -= 1;
-        if (cdEl) cdEl.textContent = String(Math.max(0, welcomeLeft));
-        if (welcomeLeft <= 0) {
+        const elapsed = (Date.now() - welcomeStartedAt) / 1000;
+        const left = Math.max(0, Math.ceil(6 - elapsed));
+        if (cdEl) cdEl.textContent = String(left);
+        if (elapsed >= 6) {
           clearInterval(welcomeTimer);
           dismissWelcome();
         }
-      }, 1000);
-      setTimeout(dismissWelcome, 6600);
+      }, 200);
+      setTimeout(dismissWelcome, 6300);
 
-      // موجات مائية
+      // خلفية أمواج مائية متحركة (أزرق غامق + أحمر قرمزي)
       const canvas = $("aquaCanvas");
       const ctx = canvas ? canvas.getContext("2d") : null;
       let wt = 0;
       function resizeCanvas() {
         if (!canvas) return;
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       window.addEventListener("resize", resizeCanvas);
       resizeCanvas();
-      (function draw() {
-        if (ctx && canvas) {
-          wt += 0.02;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          [0.72, 0.82, 0.91].forEach((ratio, i) => {
-            ctx.beginPath();
-            ctx.moveTo(0, canvas.height);
-            for (let x = 0; x <= canvas.width; x += 16) {
-              const y = canvas.height * ratio + Math.sin(x * 0.007 + wt * (i + 1) * 0.7) * (14 + i * 5);
-              ctx.lineTo(x, y);
-            }
-            ctx.lineTo(canvas.width, canvas.height);
-            ctx.closePath();
-            ctx.fillStyle = `rgba(0, ${170 + i * 25}, 255, ${0.14 - i * 0.03})`;
-            ctx.fill();
-          });
-        }
-        requestAnimationFrame(draw);
-      })();
 
-      // تهيئة الصوت كسولة (Lazy)
-      let audioCtx = null;
-      function getAudioCtx() {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        return audioCtx;
-      }
-
-      const ROLES = {
-        godfather: { title: "العرّاب", icon: "👑", team: "mafia", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص." },
-        mafia:     { title: "مافيا",  icon: "🗡️", team: "mafia", desc: "تتعاون مع المافيا لتصفية المدينة." },
-        sniper:    { title: "قناص",   icon: "🎯", team: "town",  desc: "رصاصة واحدة لإقصاء هدف ليلاً." },
-        doctor:    { title: "طبيب",   icon: "🩺", team: "town",  desc: "تحمي لاعباً واحداً كل ليلة." },
-        citizen:   { title: "مواطن",  icon: "🛡️", team: "town",  desc: "تشارك بالنقاش والتصويت." }
-      };
-      const TURN_ALLOWED = {
-        day:    ["godfather", "mafia", "sniper", "doctor", "citizen"],
-        mafia:  ["godfather", "mafia"],
-        sniper: ["sniper"],
-        doctor: ["doctor"]
-      };
-
-      function log(m) {
-        const b = $("logBox");
-        if (!b) return;
-        const div = document.createElement("div");
-        div.textContent = m;
-        b.appendChild(div);
-        b.scrollTop = b.scrollHeight;
-      }
-
-      let seatCount = 8, seats = [], selectedSeat = null, mySeat = null, roomCode = "";
-      const myId = "p_" + Math.random().toString(36).slice(2, 8);
-      let myName = "Player1", myRole = "citizen", sniperUsed = false;
-      let revealOnDeath = 
+      const waves = [
+        { ratio: 0.24, amp: 24, freq: 0.0055, speed: 0.85, color: "rgba(180, 22, 62, 0.24)" },
+        { ratio: 0.48, amp: 30, freq: 0.0045, speed: -0.65, color: "rgba(3, 62, 138, 0.34)" },
+        { ratio: 0.72, amp: 22, freq: 0.0065, speed: 1.15, color: "rgba(255, 42
