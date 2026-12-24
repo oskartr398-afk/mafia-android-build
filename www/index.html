@@ -70,7 +70,7 @@
       box-shadow: 0 18px 45px rgba(0,0,0,0.48);
     }
     .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 22px; gap: 8px; flex-wrap: wrap; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); display: inline-block; margin-left: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); display: inline-block; margin-left: 8px; }
     .dot.ok { background: var(--ok); box-shadow: 0 0 12px var(--ok); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -263,7 +263,7 @@
       <div style="font-weight:900;"><span id="connDot" class="dot"></span>Mafia Aqua</div>
       <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);">
         <span id="pingText">Ping: --</span>
-        <span id="connText">غير متصل</span>
+        <span id="connText">وضع محلي</span>
       </div>
     </div>
 
@@ -391,4 +391,4 @@
         });
       }
 
-      window.addEventListener("error", (
+      window.addEventListener("error", (ev) =>
