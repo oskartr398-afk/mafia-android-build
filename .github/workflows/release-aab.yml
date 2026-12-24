@@ -27,6 +27,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          set -e
           if [ -f package-lock.json ]; then
             npm ci
           else
@@ -37,6 +38,7 @@ jobs:
         run: |
           set -e
           if [ ! -d android ]; then
+            npm install --no-save @capacitor/android@6 @capacitor/core@6 @capacitor/cli@6
             npx cap add android
           fi
           npx cap sync android
@@ -95,12 +97,12 @@ jobs:
             buildTypes {"""
 
           if "signingConfigs" not in content and re.search(r"buildTypes\s*\{", content):
-              content = re.sub(r"buildTypes\s*\{", signing_block, content, count=1)
+              content = re.sub(r"buildTypes\s*\{", lambda m: signing_block, content, count=1)
 
           if "signingConfig signingConfigs.release" not in content:
               content = re.sub(
                   r"(buildTypes\s*\{[\s\S]*?release\s*\{)",
-                  r"\1\n            signingConfig signingConfigs.release",
+                  lambda m: m.group(1) + "\n            signingConfig signingConfigs.release",
                   content,
                   count=1,
               )
