@@ -32,9 +32,9 @@
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center; padding: 18px;
       background: radial-gradient(circle at 50% 25%, rgba(0, 212, 255, 0.16), rgba(2, 6, 14, 0.96) 72%);
-      transition: opacity .55s ease, transform .55s ease;
+      transition: opacity .35s ease, transform .35s ease;
     }
-    .welcome.out { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    .welcome.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
     .welcome-box {
       width: 100%; max-width: 510px; max-height: 92dvh; overflow-y: auto;
       padding: 24px; border-radius: 30px;
@@ -174,7 +174,7 @@
         <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
       </div>
 
-      <button id="startWelcomeBtn" class="aqua-btn" style="width:100%;padding:15px;">دخول البوابة</button>
+      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">دخول البوابة</button>
     </div>
   </div>
 
@@ -185,7 +185,7 @@
       <div id="roleModalIcon" style="font-size:52px;margin:10px 0;">🎭</div>
       <h2 id="roleModalTitle" style="margin:0 0 6px;">تم اختيارك كـ مواطن</h2>
       <p id="roleModalDesc" style="margin:0 0 18px;color:var(--muted);font-size:13.5px;"></p>
-      <button id="closeRoleModalBtn" class="aqua-btn" style="width:100%;">فهمت — إخفاء البطاقة</button>
+      <button id="closeRoleModalBtn" type="button" class="aqua-btn" style="width:100%;">فهمت — إخفاء البطاقة</button>
     </div>
   </div>
 
@@ -195,7 +195,7 @@
       <h2 id="endTitle" style="margin:0 0 6px;text-align:center;">انتهت المباراة</h2>
       <p id="endSubtitle" style="margin:0 0 12px;text-align:center;color:var(--muted);font-size:13px;"></p>
       <div id="endRoster" style="display:grid;gap:6px;margin-bottom:14px;font-size:13px;"></div>
-      <button id="closeEndModalBtn" class="aqua-btn" style="width:100%;">إغلاق الملخص</button>
+      <button id="closeEndModalBtn" type="button" class="aqua-btn" style="width:100%;">إغلاق الملخص</button>
     </div>
   </div>
 
@@ -238,10 +238,10 @@
           <input id="codeInput" placeholder="مثال: AQ82" maxlength="8" style="text-transform:uppercase;" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button id="joinBtn" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
+          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
         </div>
       </div>
-      <button id="createBtn" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
+      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
     </section>
 
     <!-- الطاولة الدائرية -->
@@ -249,20 +249,20 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span id="roomCodeText" style="font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:12px;background:rgba(0,212,255,0.14);">----</span>
-          <button id="copyBtn" class="aqua-btn ghost" style="padding:7px 11px;font-size:12px;">نسخ</button>
+          <button id="copyBtn" type="button" class="aqua-btn ghost" style="padding:7px 11px;font-size:12px;">نسخ</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="dealBtn" class="aqua-btn" style="padding:8px 12px;font-size:12px;">توزيع الأدوار</button>
+          <button id="dealBtn" type="button" class="aqua-btn" style="padding:8px 12px;font-size:12px;">توزيع الأدوار</button>
           <select id="nightTurnSelect" style="width:auto;padding:7px 10px;font-size:12px;border-radius:12px;">
             <option value="day">☀️ النهار</option>
             <option value="mafia">🗡️ المافيا/العرّاب</option>
             <option value="sniper">🎯 القناص</option>
             <option value="doctor">🩺 الطبيب</option>
           </select>
-          <button id="resolveVoteBtn" class="aqua-btn gold" style="padding:8px 11px;font-size:12px;">حسم التصويت</button>
-          <button id="endMatchBtn" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">إنهاء</button>
-          <button id="camBtn" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷</button>
-          <button id="leaveBtn" class="aqua-btn crimson" style="padding:8px 11px;font-size:12px;">خروج</button>
+          <button id="resolveVoteBtn" type="button" class="aqua-btn gold" style="padding:8px 11px;font-size:12px;">حسم التصويت</button>
+          <button id="endMatchBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">إنهاء</button>
+          <button id="camBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷</button>
+          <button id="leaveBtn" type="button" class="aqua-btn crimson" style="padding:8px 11px;font-size:12px;">خروج</button>
         </div>
       </div>
 
@@ -271,7 +271,7 @@
           <div id="phaseTitle" style="font-size:13px;font-weight:900;color:var(--water-1);">الانتظار</div>
           <div id="timerText" style="font-size:12px;color:var(--muted);margin-top:2px;">00:00</div>
           <div id="myRoleMini" style="font-size:12px;color:var(--gold);margin-top:4px;">دورك: مخفي</div>
-          <button id="showRoleBtn" class="aqua-btn ghost" style="margin-top:8px;padding:6px 10px;font-size:11px;">بطاقتي</button>
+          <button id="showRoleBtn" type="button" class="aqua-btn ghost" style="margin-top:8px;padding:6px 10px;font-size:11px;">بطاقتي</button>
         </div>
 
         <div id="nightVeil" class="night-veil hidden">
@@ -283,121 +283,126 @@
     </section>
 
     <div id="dock" class="glass dock hidden">
-      <button id="pttBtn" class="aqua-btn ptt">🎙️ اضغط واستمر للتحدث (إفلات = إغلاق)</button>
+      <button id="pttBtn" type="button" class="aqua-btn ptt">🎙️ اضغط واستمر للتحدث (إفلات = إغلاق)</button>
       <div class="grid-3">
-        <button id="voteBtn" class="aqua-btn ghost">🗳️ تصويت</button>
-        <button id="abstainBtn" class="aqua-btn ghost">✋ امتناع</button>
-        <button id="powerBtn" class="aqua-btn crimson">⚡ قدرة</button>
+        <button id="voteBtn" type="button" class="aqua-btn ghost">🗳️ تصويت</button>
+        <button id="abstainBtn" type="button" class="aqua-btn ghost">✋ امتناع</button>
+        <button id="powerBtn" type="button" class="aqua-btn crimson">⚡ قدرة</button>
       </div>
       <div id="logBox" class="log">جاهز...</div>
     </div>
   </div>
 
   <script>
-    const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
+    (function () {
+      const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
+      const $ = (id) => document.getElementById(id);
 
-    // موجات مائية
-    const c = document.getElementById("aquaCanvas"), ctx = c.getContext("2d");
-    let wt = 0;
-    const resize = () => { c.width = innerWidth; c.height = innerHeight; };
-    addEventListener("resize", resize); resize();
-    (function draw() {
-      wt += 0.02; ctx.clearRect(0, 0, c.width, c.height);
-      [0.72, 0.82, 0.91].forEach((ratio, i) => {
-        ctx.beginPath(); ctx.moveTo(0, c.height);
-        for (let x = 0; x <= c.width; x += 16) {
-          const y = c.height * ratio + Math.sin(x * 0.007 + wt * (i + 1) * 0.7) * (14 + i * 5);
-          ctx.lineTo(x, y);
+      // إخفاء البوابة فوراً بأول لمسة/ضغطة
+      function dismissWelcome(e) {
+        if (e && e.cancelable) e.preventDefault();
+        const w = $("welcomeScreen");
+        if (!w) return;
+        w.classList.add("out");
+        w.style.opacity = "0";
+        w.style.pointerEvents = "none";
+        setTimeout(() => w.classList.add("hidden"), 220);
+      }
+      const startBtn = $("startWelcomeBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", dismissWelcome);
+        startBtn.addEventListener("touchend", dismissWelcome, { passive: false });
+      }
+
+      // موجات مائية
+      const canvas = $("aquaCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      let wt = 0;
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      (function draw() {
+        if (ctx && canvas) {
+          wt += 0.02;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          [0.72, 0.82, 0.91].forEach((ratio, i) => {
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height);
+            for (let x = 0; x <= canvas.width; x += 16) {
+              const y = canvas.height * ratio + Math.sin(x * 0.007 + wt * (i + 1) * 0.7) * (14 + i * 5);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(canvas.width, canvas.height);
+            ctx.closePath();
+            ctx.fillStyle = `rgba(0, ${170 + i * 25}, 255, ${0.14 - i * 0.03})`;
+            ctx.fill();
+          });
         }
-        ctx.lineTo(c.width, c.height); ctx.closePath();
-        ctx.fillStyle = `rgba(0, ${170 + i * 25}, 255, ${0.14 - i * 0.03})`; ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    })();
+        requestAnimationFrame(draw);
+      })();
 
-    const ROLES = {
-      godfather: { title: "العرّاب", icon: "👑", team: "mafia", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص." },
-      mafia:     { title: "مافيا",  icon: "🗡️", team: "mafia", desc: "تتعاون مع المافيا لتصفية المدينة." },
-      sniper:    { title: "قناص",   icon: "🎯", team: "town",  desc: "رصاصة واحدة لإقصاء هدف ليلاً." },
-      doctor:    { title: "طبيب",   icon: "🩺", team: "town",  desc: "تحمي لاعباً واحداً كل ليلة." },
-      citizen:   { title: "مواطن",  icon: "🛡️", team: "town",  desc: "تشارك بالنقاش والتصويت." }
-    };
-    const TURN_ALLOWED = {
-      day:    ["godfather", "mafia", "sniper", "doctor", "citizen"],
-      mafia:  ["godfather", "mafia"],
-      sniper: ["sniper"],
-      doctor: ["doctor"]
-    };
+      // تهيئة الصوت كسولة (Lazy)
+      let audioCtx = null;
+      function getAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
 
-    const $ = (id) => document.getElementById(id);
-    const log = (m) => { const b = $("logBox"); b.innerHTML += `<div>${m}</div>`; b.scrollTop = b.scrollHeight; };
-
-    let seatCount = 8, seats = [], selectedSeat = null, mySeat = null, roomCode = "";
-    const myId = "p_" + Math.random().toString(36).slice(2, 8);
-    let myName = "Player1", myRole = "citizen", sniperUsed = false;
-    let revealOnDeath = true, votes = {}, tieCandidates = null, lastDoctorTarget = null;
-    let currentChannel = "day", allowedRoles = TURN_ALLOWED.day, timerInterval = null, endsAt = 0;
-
-    let ws = null, reconnectTimer = null, pingStart = 0, manualLeave = false;
-    let micStream = null, camStream = null, recorder = null, talking = false;
-    let audioCtx = null;
-function getAudioCtx() {
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return null;
-  if (!audioCtx) audioCtx = new Ctx();
-  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-  return audioCtx;
-}
-    
-
-    document.querySelectorAll(".choice-btn").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        seatCount = parseInt(btn.dataset.seats, 10);
+      const ROLES = {
+        godfather: { title: "العرّاب", icon: "👑", team: "mafia", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص." },
+        mafia:     { title: "مافيا",  icon: "🗡️", team: "mafia", desc: "تتعاون مع المافيا لتصفية المدينة." },
+        sniper:    { title: "قناص",   icon: "🎯", team: "town",  desc: "رصاصة واحدة لإقصاء هدف ليلاً." },
+        doctor:    { title: "طبيب",   icon: "🩺", team: "town",  desc: "تحمي لاعباً واحداً كل ليلة." },
+        citizen:   { title: "مواطن",  icon: "🛡️", team: "town",  desc: "تشارك بالنقاش والتصويت." }
       };
-    });
+      const TURN_ALLOWED = {
+        day:    ["godfather", "mafia", "sniper", "doctor", "citizen"],
+        mafia:  ["godfather", "mafia"],
+        sniper: ["sniper"],
+        doctor: ["doctor"]
+      };
 
-    function initSeats(n) {
-      seatCount = n;
-      seats = Array.from({ length: n }, (_, i) => ({ index: i, playerId: null, name: "", alive: true, speaking: false, roleKey: null }));
-      votes = {}; tieCandidates = null;
-    }
+      function log(m) {
+        const b = $("logBox");
+        if (!b) return;
+        const div = document.createElement("div");
+        div.textContent = m;
+        b.appendChild(div);
+        b.scrollTop = b.scrollHeight;
+      }
 
-    function openRoleModal(roleKey) {
-      const r = ROLES[roleKey] || ROLES.citizen;
-      $("roleModalIcon").textContent = r.icon;
-      $("roleModalTitle").textContent = `تم اختيارك كـ ${r.title}`;
-      $("roleModalDesc").textContent = r.desc;
-      $("myRoleMini").textContent = `دورك: ${r.title}`;
-      $("roleModal").classList.remove("hidden");
-    }
+      let seatCount = 8, seats = [], selectedSeat = null, mySeat = null, roomCode = "";
+      const myId = "p_" + Math.random().toString(36).slice(2, 8);
+      let myName = "Player1", myRole = "citizen", sniperUsed = false;
+      let revealOnDeath = true, votes = {}, abstentions = new Set(), tieCandidates = null, lastDoctorTarget = null;
+      let currentChannel = "day", allowedRoles = TURN_ALLOWED.day, timerInterval = null, endsAt = 0;
 
-    function assignRolesWithTwoMafia(playerIds) {
-      const ids = [...playerIds].sort(() => Math.random() - 0.5);
-      const map = {};
-      ids.forEach((id, i) => {
-        if (i === 0) map[id] = "godfather";
-        else if (i === 1) map[id] = "mafia";
-        else if (i === 2) map[id] = "sniper";
-        else if (i === 3) map[id] = "doctor";
-        else map[id] = "citizen";
-      });
-      if (ids.length === 1) map[ids[0]] = "godfather";
-      return map;
-    }
+      let ws = null, reconnectTimer = null, pingStart = 0, manualLeave = false;
+      let micStream = null, camStream = null, recorder = null, talking = false;
 
-    function canActNow() { return allowedRoles.includes(myRole); }
+      function initSeats(n) {
+        seatCount = n;
+        seats = Array.from({ length: n }, (_, i) => ({
+          index: i, playerId: null, name: "", alive: true, speaking: false, roleKey: null
+        }));
+        votes = {};
+        abstentions = new Set();
+        tieCandidates = null;
+        mySeat = null;
+        selectedSeat = null;
+        renderArena();
+      }
 
-    function applyNightTurn(channel, roles, newEndsAt) {
-      currentChannel = channel || "day";
-      allowedRoles = Array.isArray(roles) && roles.length ? roles : (TURN_ALLOWED[currentChannel] || TURN_ALLOWED.day);
-      $("nightTurnSelect").value = currentChannel;
-      const permitted = canActNow();
+      function countVotesFor(seatIdx) {
+        return Object.values(votes).filter((v) => v === seatIdx).length;
+      }
 
-      if (currentChannel === "day") {
-        $("phaseTitle").textContent = tieCandidates ? "⚖️ إعادة تصويت" : "☀️ النهار";
-        $("nightVeil").classList.add("hidden");
-        $("pttBtn").disabled = false; $("voteBtn").disabled = false; $("abstainBtn").disabled = false; $("powerBtn").disabled = false;
-      } else if (permitted) {
-        $("phaseTitle").textContent = `🌙 دورك (
+      function renderArena() {
+        const are
