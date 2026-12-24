@@ -202,6 +202,7 @@
         <input id="entryName" value="أنس" />
       </div>
 
+      <div class="field"><label for="roomCodeInput">رمز غرفة (اتركه فارغاً لإنشاء غرفة)</label><input id="roomCodeInput" maxlength="12" placeholder="مثال: A1B2C3" autocomplete="off" /></div>
       <div class="field">
         <label>السيرفر / المنطقة</label>
         <button type="button" class="dd-trigger" id="ddTrigger">
@@ -285,155 +286,72 @@
         <button type="button" class="btn gold" id="voteBtn">تصويت</button>
       </div>
     </section>
+  
+<div class="box" id="onlinePanel" style="display:none">
+ <div class="top"><strong>الغرفة المباشرة</strong><button type="button" class="btn ghost" id="copyRoomBtn">نسخ الرمز</button></div>
+ <div id="roomStatus" style="color:var(--soft);font-size:12px">جارٍ الاتصال...</div><div id="roomCodeView" style="font-size:26px;color:var(--aqua);font-weight:900;text-align:center;padding:12px"></div>
+ <div id="roleView" style="text-align:center;color:var(--gold);font-weight:900;padding:6px"></div>
+ <div class="row-2"><button type="button" class="btn" id="startGameBtn">بدء اللعبة</button><button type="button" class="btn ghost" id="nextPhaseBtn">إنهاء المرحلة</button></div>
+ <div class="row-2" style="margin-top:8px"><button type="button" class="btn ghost" id="restartGameBtn">إعادة اللعبة</button><button type="button" class="btn ghost" id="leaveRoomBtn">مغادرة الغرفة</button></div>
+ <div id="actionArea" style="margin-top:12px"></div>
+ <div style="margin-top:12px"><strong>محادثة الغرفة</strong><div id="chatMessages" style="max-height:180px;overflow:auto;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div><div style="display:flex;gap:7px"><input id="chatInput" placeholder="اكتب رسالة..." style="flex:1;min-width:0"><button type="button" class="btn ghost" id="sendChatBtn">إرسال</button></div></div>
+</div>
   </main>
 
   <script>
-    let selectedServer = 'EU-05';
-    let seatCount = 6;
-    let selectedId = 1;
-    let players = [];
-    let stream = null;
-
-    function beep(freq = 540, ms = 85) {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.frequency.value = freq;
-        g.gain.value = 0.08;
-        o.connect(g); g.connect(ctx.destination);
-        o.start();
-        setTimeout(() => { o.stop(); ctx.close().catch(() => {}); }, ms);
-      } catch (_) {}
-    }
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 1500);
-    }
-
-    // قائمة السيرفرات المخصصة
-    const ddTrigger = document.getElementById('ddTrigger');
-    const ddMenu = document.getElementById('ddMenu');
-    ddTrigger.addEventListener('click', () => {
-      ddMenu.classList.toggle('open');
-      beep(490, 55);
-    });
-    document.querySelectorAll('.dd-item').forEach(item => {
-      item.addEventListener('click', () => {
-        document.querySelectorAll('.dd-item').forEach(x => x.classList.remove('active'));
-        item.classList.add('active');
-        selectedServer = item.dataset.val;
-        document.getElementById('ddSelectedText').textContent = item.dataset.label;
-        ddMenu.classList.remove('open');
-        beep(610, 65);
-      });
-    });
-
-    function buildPlayers(count) {
-      const myName = (document.getElementById('playerName').value || 'أنس').trim();
-      players = Array.from({ length: count }, (_, i) => ({
-        id: i + 1,
-        name: i === 0 ? myName : `لاعب ${i + 1}`,
-        votes: 0
-      }));
-      selectedId = 1;
-      document.getElementById('selectedText').textContent = `المحدد: ${players[0].name}`;
-      renderArena();
-    }
-
-    function renderArena() {
-      const arena = document.getElementById('arena');
-      arena.querySelectorAll('.seat').forEach(n => n.remove());
-      const r = 41;
-      players.forEach((p, i) => {
-        const a = (i / players.length) * Math.PI * 2 - Math.PI / 2;
-        const x = 50 + r * Math.cos(a);
-        const y = 50 + r * Math.sin(a);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'seat' + (p.id === selectedId ? ' selected' : '');
-        btn.style.left = x + '%';
-        btn.style.top = y + '%';
-        btn.innerHTML = `${p.id === 1 && stream ? '<video autoplay muted playsinline></video>' : ''}<span>${p.name}</span><small>أصوات: ${p.votes}</small>`;
-        btn.addEventListener('click', () => {
-          selectedId = p.id;
-          document.getElementById('selectedText').textContent = `المحدد: ${p.name}`;
-          beep(600, 70);
-          renderArena();
-        });
-        arena.appendChild(btn);
-        if (p.id === 1 && stream) {
-          const v = btn.querySelector('video');
-          if (v) v.srcObject = stream;
-        }
-      });
-    }
-
-    document.querySelectorAll('#seatCounts .count-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#seatCounts .count-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        seatCount = Number(b.dataset.n);
-        beep(500, 60);
-      });
-    });
-
-    document.getElementById('enterBtn').addEventListener('click', () => {
-      const name = (document.getElementById('entryName').value || 'أنس').trim();
-      document.getElementById('playerName').value = name;
-      document.getElementById('serverLabel').textContent = `السيرفر: ${selectedServer}`;
-      buildPlayers(seatCount);
-      ddMenu.classList.remove('open');
-      document.getElementById('entryScreen').classList.add('hidden');
-      beep(740, 120);
-      toast(`تم الدخول (${seatCount} مقاعد)`);
-    });
-
-    document.getElementById('settingsBtn').addEventListener('click', () => {
-      document.getElementById('entryScreen').classList.remove('hidden');
-      beep(450, 70);
-    });
-
-    document.querySelectorAll('#voteMode button').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#voteMode button').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        beep(540, 65);
-      });
-    });
-
-    document.querySelectorAll('#phases .phase').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#phases .phase').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        const p = b.dataset.p;
-        document.getElementById('phaseText').textContent = p;
-        beep(p === 'الليل' ? 240 : 620, 140);
-        toast(p);
-      });
-    });
-
-    document.getElementById('voteBtn').addEventListener('click', () => {
-      const p = players.find(x => x.id === selectedId);
-      if (!p) return;
-      p.votes += 1;
-      beep(680, 90);
-      renderArena();
-    });
-
-    document.getElementById('playerName').addEventListener('input', e => {
-      if (players[0]) {
-        players[0].name = (e.target.value || 'أنس').trim();
-        document.getElementById('selectedText').textContent = `المحدد: ${players[selectedId - 1]?.name || players[0].name}`;
-        renderArena();
-      }
-    });
-
-    document.getElementById('camBtn').addEventListener('click', async () => {
-      const video = document.getElementById('localCam');
+(() => {
+"use strict";
+const WS_URL="wss://mafia-voice-server.onrender.com", $=id=>document.getElementById(id);
+let socket=null,room=null,selectedId=null,cameraStream=null,seatCount=6;
+const playerId=localStorage.getItem("mafiaAquaPlayerId")||(crypto.randomUUID?crypto.randomUUID():"p"+Date.now()+Math.random().toString(16).slice(2));
+localStorage.setItem("mafiaAquaPlayerId",playerId);
+$("entryName").value=localStorage.getItem("mafiaAquaName")||$("entryName").value||"لاعب";
+$("playerName").value=$("entryName").value;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2400)}
+function send(d){if(!socket||socket.readyState!==WebSocket.OPEN){toast("الاتصال غير جاهز، حاول مرة ثانية.");return false}socket.send(JSON.stringify({...d,playerId}));return true}
+function connect(){return new Promise((resolve,reject)=>{if(socket&&socket.readyState===WebSocket.OPEN)return resolve();try{socket=new WebSocket(WS_URL)}catch(e){reject(e);return}
+const timer=setTimeout(()=>{try{socket.close()}catch{}reject(new Error("انتهت مهلة الاتصال بالسيرفر"))},12000);
+socket.onopen=()=>{clearTimeout(timer);$("roomStatus").textContent="متصل بالسيرفر";resolve()};
+socket.onerror=()=>{clearTimeout(timer);reject(new Error("تعذر الاتصال بالسيرفر"))};
+socket.onclose=()=>{$("roomStatus").textContent="انقطع الاتصال"};
+socket.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==="error"){toast(m.message||"حدث خطأ");return}if(m.type==="room_state"){room=m.room;localStorage.setItem("mafiaAquaRoom",room.id);render()}if(m.type==="private_result")toast(m.text)};
+})}
+function enter(){const name=($("entryName").value||"لاعب").trim().slice(0,20);if(!name)return toast("اكتب اسم اللاعب");localStorage.setItem("mafiaAquaName",name);$("enterBtn").disabled=true;$("enterBtn").textContent="جارٍ الاتصال...";
+connect().then(()=>{const code=$("roomCodeInput").value.trim().toUpperCase();if(code)send({type:"join_room",roomId:code,name});else send({type:"create_room",name,settings:{maxPlayers:seatCount,private:true}});$("playerName").value=name;$("serverLabel").textContent="السيرفر: مباشر";$("onlinePanel").style.display="block"}).catch(e=>toast(e.message)).finally(()=>{$("enterBtn").disabled=false;$("enterBtn").textContent="دخول الغرفة"})}
+function render(){if(!room)return;$("entryScreen").classList.add("hidden");$("onlinePanel").style.display="block";$("roomCodeView").textContent=room.id;
+const phase={lobby:"ردهة الانتظار",night:"الليل",day:"النهار",ended:"انتهت اللعبة"}[room.phase]||room.phase;
+$("roomStatus").textContent=phase+" • "+room.players.length+"/"+room.settings.maxPlayers+" لاعبين";
+$("phaseText").textContent=({lobby:"الانتظار",night:"الليل",day:"النهار",ended:"النهاية"})[room.phase]||phase;
+const me=room.players.find(p=>p.id===playerId);
+$("roleView").textContent=room.myRole?"دورك: "+({mafia:"المافيا",doctor:"الطبيب",detective:"المحقق",citizen:"مواطن"})[room.myRole]:(room.phase==="lobby"?"بانتظار بدء اللعبة":"");
+$("startGameBtn").style.display=me&&me.isHost&&["lobby","ended"].includes(room.phase)?"block":"none";
+$("nextPhaseBtn").style.display=me&&me.isHost&&["night","day"].includes(room.phase)?"block":"none";
+$("restartGameBtn").style.display=me&&me.isHost&&room.phase==="ended"?"block":"none";
+const arena=$("arena");arena.querySelectorAll(".seat").forEach(n=>n.remove());
+room.players.forEach((p,i)=>{const a=i/Math.max(room.players.length,1)*Math.PI*2-Math.PI/2,b=document.createElement("button");b.type="button";b.className="seat"+(p.id===selectedId?" selected":"");b.style.left=(50+41*Math.cos(a))+"%";b.style.top=(50+41*Math.sin(a))+"%";
+const n=document.createElement("span");n.textContent=p.name+(p.id===playerId?" (أنت)":"");const s=document.createElement("small");s.textContent=!p.connected?"غير متصل":!p.alive?"مقصى":p.isHost?"المضيف":p.isMafia?"مافيا":"حي";b.append(n,s);b.onclick=()=>{selectedId=p.id;render()};arena.appendChild(b)});
+if(!selectedId||!room.players.some(p=>p.id===selectedId))selectedId=room.players[0]?.id||null;
+$("selectedText").textContent="المحدد: "+(room.players.find(p=>p.id===selectedId)?.name||"—");
+const area=$("actionArea");area.innerHTML="";
+if(["night","day"].includes(room.phase)){const action=room.phase==="day"?"vote":({mafia:"kill",doctor:"protect",detective:"inspect"})[room.myRole];const h=document.createElement("div");h.style.fontWeight="900";h.style.marginBottom="8px";h.textContent=room.phase==="day"?"التصويت النهاري":"اختيار المهمة الليلية";area.appendChild(h);
+if(action){const done=room.phase==="day"?!!room.myVoteTarget:!!room.myAction;const list=document.createElement("div");list.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px";
+room.players.filter(p=>p.alive&&(room.phase==="day"?p.id!==playerId:(p.id!==playerId||room.myRole==="doctor"))&&!(room.myRole==="mafia"&&p.isMafia)).forEach(p=>{const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=p.name;b.disabled=done;b.onclick=()=>send(room.phase==="day"?{type:"vote",roomId:room.id,targetId:p.id}:{type:"night_action",roomId:room.id,action,targetId:p.id});list.appendChild(b)});area.appendChild(list);if(done){const t=document.createElement("p");t.textContent="تم تسجيل اختيارك لهذه المرحلة";t.style.color="var(--ok)";area.appendChild(t)}}else{const t=document.createElement("p");t.textContent="لا يوجد إجراء متاح لدورك";area.appendChild(t)}}
+if(room.phase==="ended")area.textContent=room.winner==="town"?"فاز أهل المدينة!":"فازت المافيا!";
+const chat=$("chatMessages");chat.innerHTML="";room.chat.forEach(m=>{const d=document.createElement("div");d.style.cssText="padding:5px 2px;border-bottom:1px solid #ffffff12;font-size:13px";const b=document.createElement("b");b.textContent=m.name+": ";const span=document.createElement("span");span.textContent=m.message;d.append(b,span);chat.appendChild(d)});chat.scrollTop=chat.scrollHeight;
+$("voteBtn").disabled=room.phase!=="day";$("voteBtn").textContent=room.phase==="day"?"صوّت للاعب المحدد":"التصويت متاح نهاراً";
+}
+$("ddTrigger").onclick=()=>$("ddMenu").classList.toggle("open");
+document.querySelectorAll(".dd-item").forEach(b=>b.onclick=()=>{document.querySelectorAll(".dd-item").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("ddSelectedText").textContent=b.dataset.label;$("ddMenu").classList.remove("open")});
+document.querySelectorAll("#seatCounts .count-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll("#seatCounts .count-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");seatCount=Number(b.dataset.n)});
+$("enterBtn").onclick=enter;$("settingsBtn").onclick=()=>$("entryScreen").classList.remove("hidden");
+$("startGameBtn").onclick=()=>send({type:"start_game",roomId:room?.id});$("nextPhaseBtn").onclick=()=>send({type:"host_next",roomId:room?.id});$("restartGameBtn").onclick=()=>send({type:"restart",roomId:room?.id});
+$("leaveRoomBtn").onclick=()=>{send({type:"leave_room",roomId:room?.id});room=null;localStorage.removeItem("mafiaAquaRoom");$("onlinePanel").style.display="none";$("entryScreen").classList.remove("hidden");if(socket)socket.close()};
+$("copyRoomBtn").onclick=async()=>{try{await navigator.clipboard.writeText(room?.id||"");toast("تم نسخ رمز الغرفة")}catch{toast("رمز الغرفة: "+(room?.id||""))}};
+function chatSend(){const m=$("chatInput").value.trim();if(m&&room){send({type:"chat",roomId:room.id,message:m});$("chatInput").value=""}}
+$("sendChatBtn").onclick=chatSend;$("chatInput").onkeydown=e=>{if(e.key==="Enter")chatSend()};
+$("voteBtn").onclick=()=>{if(room?.phase==="day"&&selectedId)send({type:"vote",roomId:room.id,targetId:selectedId})};
+$("camBtn").onclick=async()=>{try{if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$("localCam").srcObject=null;$("camBox").classList.remove("on");$("camMsg").textContent="متوقفة";$("camBtn").textContent="تشغيل الكاميرا";return}cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("localCam").srcObject=cameraStream;$("camBox").classList.add("on");$("camMsg").textContent="تعمل على هذا الجهاز فقط";$("camBtn").textContent="إيقاف الكاميرا"}catch(e){toast("تعذر تشغيل الكاميرا: "+e.message)}};
+$("playerName").onchange=()=>toast("لتغيير الاسم، غادر الغرفة ثم ادخل مجدداً");
+const saved=localStorage.getItem("mafiaAquaRoom");if(saved){$("roomCodeInput").value=saved;connect().then(()=>send({type:"join_room",roomId:saved,name:$("entryName").value})).catch(()=>{})}
+})();
+</script>
