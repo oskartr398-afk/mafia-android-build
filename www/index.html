@@ -174,7 +174,9 @@
         <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
       </div>
 
-      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">دخول البوابة</button>
+      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">
+        دخول البوابة (<span id="welcomeCountdown">6</span>s)
+      </button>
     </div>
   </div>
 
@@ -298,21 +300,40 @@
       const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
       const $ = (id) => document.getElementById(id);
 
-      // إخفاء البوابة فوراً بأول لمسة/ضغطة
+      // مؤقت 6 ثواني لإخفاء البوابة تلقائياً + إمكانية الدخول الفوري
+      let welcomeDone = false;
       function dismissWelcome(e) {
         if (e && e.cancelable) e.preventDefault();
+        if (welcomeDone) return;
+        welcomeDone = true;
         const w = $("welcomeScreen");
         if (!w) return;
         w.classList.add("out");
         w.style.opacity = "0";
         w.style.pointerEvents = "none";
-        setTimeout(() => w.classList.add("hidden"), 220);
+        setTimeout(() => {
+          w.style.display = "none";
+          w.classList.add("hidden");
+        }, 220);
       }
+
       const startBtn = $("startWelcomeBtn");
       if (startBtn) {
         startBtn.addEventListener("click", dismissWelcome);
         startBtn.addEventListener("touchend", dismissWelcome, { passive: false });
       }
+
+      let welcomeLeft = 6;
+      const cdEl = $("welcomeCountdown");
+      const welcomeTimer = setInterval(() => {
+        welcomeLeft -= 1;
+        if (cdEl) cdEl.textContent = String(Math.max(0, welcomeLeft));
+        if (welcomeLeft <= 0) {
+          clearInterval(welcomeTimer);
+          dismissWelcome();
+        }
+      }, 1000);
+      setTimeout(dismissWelcome, 6600);
 
       // موجات مائية
       const canvas = $("aquaCanvas");
@@ -385,24 +406,4 @@
       let currentChannel = "day", allowedRoles = TURN_ALLOWED.day, timerInterval = null, endsAt = 0;
 
       let ws = null, reconnectTimer = null, pingStart = 0, manualLeave = false;
-      let micStream = null, camStream = null, recorder = null, talking = false;
-
-      function initSeats(n) {
-        seatCount = n;
-        seats = Array.from({ length: n }, (_, i) => ({
-          index: i, playerId: null, name: "", alive: true, speaking: false, roleKey: null
-        }));
-        votes = {};
-        abstentions = new Set();
-        tieCandidates = null;
-        mySeat = null;
-        selectedSeat = null;
-        renderArena();
-      }
-
-      function countVotesFor(seatIdx) {
-        return Object.values(votes).filter((v) => v === seatIdx).length;
-      }
-
-      function renderArena() {
-        const are
+      let micStr
