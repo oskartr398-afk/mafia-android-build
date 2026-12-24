@@ -1,4 +1,69 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
-<body style="background:#07090f;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0">
-  <div style="text-align:center"><h3>مافيا الصوت</h3><p>تعذر الوصول إلى السيرفر، حاول مجدداً.</p></div>
-</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mafia Voice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #f5f5f5; padding: 20px; }
+    .box { max-width: 520px; margin: auto; background: #1c1c1c; padding: 18px; border-radius: 12px; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 0; font-size: 16px; }
+    button { background: #2563eb; color: #fff; font-weight: 700; }
+    pre { background: #0b0b0b; padding: 12px; border-radius: 8px; overflow: auto; min-height: 140px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Mafia Voice</h2>
+    <input id="roomInput" placeholder="اسم الغرفة (مثال: room1)" value="room1" />
+    <input id="nameInput" placeholder="اسم اللاعب" value="Player1" />
+    <button id="connectBtn">اتصال بالسيرفر</button>
+    <button id="micBtn">تشغيل المايكروفون</button>
+    <pre id="log">جاهز...</pre>
+  </div>
+
+  <script>
+    const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
+    let ws = null;
+    let mediaStream = null;
+    let recorder = null;
+
+    const logEl = document.getElementById("log");
+    const log = (msg) => { logEl.textContent += "\n" + msg; };
+
+    document.getElementById("connectBtn").onclick = () => {
+      const room = document.getElementById("roomInput").value.trim() || "room1";
+      const name = document.getElementById("nameInput").value.trim() || "Player";
+      ws = new WebSocket(SERVER_WSS);
+
+      ws.onopen = () => {
+        log("تم الاتصال بـ " + SERVER_WSS);
+        ws.send(JSON.stringify({ type: "join", room, name }));
+      };
+      ws.onmessage = (e) => log("رسالة: " + e.data);
+      ws.onerror = () => log("خطأ في الاتصال بـ WebSocket");
+      ws.onclose = () => log("تم إغلاق الاتصال");
+    };
+
+    document.getElementById("micBtn").onclick = async () => {
+      try {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          return log("اتصل بالسيرفر أولاً");
+        }
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recorder = new MediaRecorder(mediaStream);
+        recorder.ondataavailable = async (ev) => {
+          if (ev.data.size > 0 && ws.readyState === WebSocket.OPEN) {
+            const buf = await ev.data.arrayBuffer();
+            ws.send(buf);
+          }
+        };
+        recorder.start(400);
+        log("المايكروفون يعمل ويرسل البيانات");
+      } catch (err) {
+        log("تعذر تشغيل المايكروفون: " + err.message);
+      }
+    };
+  </script>
+</body>
+</html>
