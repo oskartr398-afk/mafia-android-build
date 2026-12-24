@@ -240,7 +240,7 @@
         <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
       </div>
 
-      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">
+      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;" onclick="(function(){var w=document.getElementById('welcomeScreen');if(w){w.classList.remove('auto-hide');w.classList.add('out');w.style.opacity='0';w.style.pointerEvents='none';setTimeout(function(){w.style.display='none';w.classList.add('hidden');},180);}})();">
         دخول البوابة (<span id="welcomeCountdown">6</span>s)
       </button>
     </div>
@@ -306,10 +306,10 @@
           <input id="codeInput" placeholder="مثال: AQ82" maxlength="8" style="text-transform:uppercase;" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
+          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;" onclick="(function(){var l=document.getElementById('lobbyCard'),r=document.getElementById('roomCard'),d=document.getElementById('dock'),c=document.getElementById('roomCodeText'),inp=document.getElementById('codeInput');if(c)c.textContent=(inp&&inp.value.trim()?inp.value.trim().toUpperCase():'AQ82');if(l){l.classList.add('hidden');l.style.display='none';}if(r){r.classList.remove('hidden');r.style.display='block';}if(d){d.classList.remove('hidden');d.style.display='flex';}})();">دخول غرفة</button>
         </div>
       </div>
-      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
+      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;" onclick="(function(){var l=document.getElementById('lobbyCard'),r=document.getElementById('roomCard'),d=document.getElementById('dock'),c=document.getElementById('roomCodeText');if(c)c.textContent='AQ'+Math.floor(10+Math.random()*89);if(l){l.classList.add('hidden');l.style.display='none';}if(r){r.classList.remove('hidden');r.style.display='block';}if(d){d.classList.remove('hidden');d.style.display='flex';}})();">إنشاء غرفة جديدة</button>
       <div id="lobbyLog" class="log" style="margin-top:12px;">جاهز لإنشاء أو دخول غرفة...</div>
     </section>
 
@@ -368,41 +368,4 @@
       const $ = (id) => document.getElementById(id);
 
       function log(m) {
-        [$("logBox"), $("lobbyLog")].forEach((b) => {
-          if (!b) return;
-          const div = document.createElement("div");
-          div.textContent = m;
-          b.appendChild(div);
-          b.scrollTop = b.scrollHeight;
-        });
-      }
-
-      window.addEventListener("error", (ev) => {
-        log("خطأ JS: " + (ev.message || "غير معروف"));
-      });
-
-      // عداد 6 ثواني للبوابة + إخفاء تلقائي
-      let welcomeDone = false;
-      function dismissWelcome() {
-        if (welcomeDone) return;
-        welcomeDone = true;
-        const w = $("welcomeScreen");
-        if (!w) return;
-        w.classList.remove("auto-hide");
-        w.classList.add("out");
-        w.style.opacity = "0";
-        w.style.pointerEvents = "none";
-        setTimeout(() => {
-          w.style.display = "none";
-          w.classList.add("hidden");
-        }, 220);
-      }
-
-      $("startWelcomeBtn")?.addEventListener("click", dismissWelcome);
-
-      const cdEl = $("welcomeCountdown");
-      const welcomeStartedAt = Date.now();
-      const welcomeTimer = setInterval(() => {
-        const elapsed = (Date.now() - welcomeStartedAt) / 1000;
-        const left = Math.max(0, Math.ceil(6 - elapsed));
-      
+        [$("logBox"), $("lobbyLog")].forEac
