@@ -10,7 +10,7 @@
       --water-1: #00d4ff;
       --water-2: #0077b6;
       --crimson: #ff2a55;
-      --panel: rgba(7, 19, 38, 0.76);
+      --panel: rgba(7, 19, 38, 0.78);
       --border: rgba(0, 212, 255, 0.24);
       --text: #eef9ff;
       --muted: #93b8cf;
@@ -41,10 +41,7 @@
       background: var(--panel); border: 1px solid var(--border);
       backdrop-filter: blur(20px); box-shadow: 0 24px 70px rgba(0,0,0,0.65);
     }
-    .rules {
-      display: grid; gap: 8px; margin: 14px 0 18px;
-      font-size: 13px; color: var(--muted);
-    }
+    .rules { display: grid; gap: 8px; margin: 14px 0 18px; font-size: 13px; color: var(--muted); }
     .rule-item {
       padding: 10px 12px; border-radius: 16px;
       background: rgba(0, 212, 255, 0.07); border: 1px solid rgba(0, 212, 255, 0.16);
@@ -77,7 +74,7 @@
     }
 
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input {
+    input, select {
       width: 100%; padding: 12px 14px; border-radius: 16px;
       border: 1px solid var(--border); background: rgba(3, 12, 25, 0.85); color: var(--text); font-size: 15px;
     }
@@ -87,28 +84,30 @@
       padding: 13px 16px; font-size: 15px; font-weight: 800; color: #031322; cursor: pointer;
       background: linear-gradient(135deg, #48cae4, #0096c7);
       box-shadow: 0 10px 26px rgba(0, 180, 216, 0.35);
-      transition: transform .14s ease;
+      transition: transform .14s ease, opacity .2s ease;
     }
     .aqua-btn:active { transform: scale(0.96); }
+    .aqua-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .aqua-btn.ghost { background: rgba(0, 212, 255, 0.12); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
     .aqua-btn.crimson { background: linear-gradient(135deg, #ff4d6d, #b5173b); color: #fff; }
+    .aqua-btn.gold { background: linear-gradient(135deg, #ffd166, #d97706); color: #120c02; }
 
-    /* الطاولة الدائرية للمقاعد */
+    /* الطاولة الدائرية */
     .arena {
       position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 440px;
-      margin: 12px auto; border-radius: 50%;
+      margin: 12px auto; border-radius: 50%; overflow: hidden;
       background: radial-gradient(circle, rgba(0,212,255,0.14), rgba(2,10,22,0.88) 72%);
       border: 1.5px solid rgba(0, 212, 255, 0.28);
     }
     .arena-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 42%; aspect-ratio: 1 / 1; border-radius: 50%;
+      width: 42%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 10px; background: rgba(5, 18, 36, 0.85); border: 1px solid var(--border);
+      padding: 10px; background: rgba(5, 18, 36, 0.88); border: 1px solid var(--border);
     }
 
     .c-seat {
-      position: absolute; width: 74px; height: 74px; margin: -37px;
+      position: absolute; width: 74px; height: 74px; margin: -37px; z-index: 3;
       border-radius: 50%; overflow: hidden; cursor: pointer;
       background: rgba(8, 25, 48, 0.92); border: 2px solid var(--border);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -118,7 +117,16 @@
     .c-seat.speaking { border-color: var(--ok); box-shadow: 0 0 22px rgba(6,214,160,0.75); }
     .c-seat.dead { opacity: .35; filter: grayscale(1); }
     .c-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.55); padding: 1px 5px; border-radius: 999px; }
+    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.58); padding: 1px 6px; border-radius: 999px; }
+
+    /* ستارة إخفاء الشاشة الليلية لغير أصحاب الدور */
+    .night-veil {
+      position: absolute; inset: 0; z-index: 15;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 20px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(2, 6, 15, 0.96), rgba(10, 4, 18, 0.99));
+      backdrop-filter: blur(12px);
+    }
 
     /* بطاقة الدور المنبثقة */
     .modal {
@@ -134,7 +142,7 @@
     .dock { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 10px; }
     .ptt { width: 100%; padding: 17px; border-radius: 22px; font-size: 16.5px; font-weight: 900; touch-action: none; }
     .ptt.live { background: linear-gradient(135deg, var(--ok), #009688); color: #031512; }
-    .log { max-height: 92px; overflow-y: auto; font-size: 11.5px; color: var(--muted); background: rgba(2,8,18,0.85); padding: 9px 12px; border-radius: 16px; }
+    .log { max-height: 98px; overflow-y: auto; font-size: 11.5px; color: var(--muted); background: rgba(2,8,18,0.85); padding: 9px 12px; border-radius: 16px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -150,14 +158,14 @@
         <path d="M36 16 C48 31, 52 40, 52 46 A16 16 0 0 1 20 46 C20 40, 24 31, 36 16 Z" fill="url(#g1)" opacity="0.9"/>
       </svg>
       <h1 style="margin:0;text-align:center;font-size:26px;">MAFIA AQUA 2027</h1>
-      <p style="text-align:center;color:var(--muted);font-size:13.5px;">مرحباً بك في طاولة المافيا المائية — صوت، كاميرا مباشرة على مقعدك، وأدوار سرية.</p>
+      <p style="text-align:center;color:var(--muted);font-size:13.5px;">مرحباً بك في طاولة المافيا المائية — صوت، كاميرا مباشرة على مقعدك، وأدوار سرية وعزل ليلي.</p>
 
       <div class="rules">
-        <div class="rule-item"><strong>👑 العرّاب:</strong> قائد المافيا؛ يظهر بريئاً عند الفحص.</div>
+        <div class="rule-item"><strong>👑 العرّاب:</strong> قائد المافيا؛ يظهر بريئاً عند الفحص ويتحدث مع المافيا ليلاً.</div>
         <div class="rule-item"><strong>🗡️ المافيا:</strong> يتعاون فريق المافيا (2 مافيا في كل جولة) لتصفية المدينة.</div>
-        <div class="rule-item"><strong>🎯 القناص:</strong> يملك رصاصة حاسمة واحدة لإقصاء هدف.</div>
-        <div class="rule-item"><strong>🩺 الطبيب:</strong> يحمي لاعباً واحداً كل ليلة.</div>
-        <div class="rule-item"><strong>🎙️ التحدث:</strong> اضغط واستمر على زر المايك للتحدث، وأفلت لإغلاقه.</div>
+        <div class="rule-item"><strong>🎯 القناص:</strong> يملك رصاصة حاسمة واحدة لإقصاء هدف في دوره الليلي.</div>
+        <div class="rule-item"><strong>🩺 الطبيب:</strong> يحمي لاعباً واحداً كل ليلة في دوره الليلي.</div>
+        <div class="rule-item"><strong>🌙 العزل الليلي:</strong> عند بدء دور فريق معين تُخفى الشاشة ويُغلق المايك عن بقية اللاعبين.</div>
       </div>
 
       <button id="startWelcomeBtn" class="aqua-btn" style="width:100%;padding:15px;">ابدأ اللعبة</button>
@@ -218,6 +226,12 @@
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="dealBtn" class="aqua-btn" style="padding:8px 13px;font-size:12.5px;">توزيع الأدوار</button>
+          <select id="nightTurnSelect" style="width:auto;padding:7px 10px;font-size:12px;border-radius:12px;">
+            <option value="day">☀️ النهار (الكل)</option>
+            <option value="mafia">🗡️ دور المافيا والعرّاب</option>
+            <option value="sniper">🎯 دور القناص</option>
+            <option value="doctor">🩺 دور الطبيب</option>
+          </select>
           <button id="camBtn" class="aqua-btn ghost" style="padding:8px 12px;font-size:12.5px;">📷 كاميرا</button>
           <button id="leaveBtn" class="aqua-btn crimson" style="padding:8px 11px;font-size:12.5px;">خروج</button>
         </div>
@@ -226,8 +240,15 @@
       <div class="arena" id="arena">
         <div class="arena-center">
           <div id="phaseTitle" style="font-size:13px;font-weight:900;color:var(--water-1);">الانتظار</div>
+          <div id="timerText" style="font-size:12px;color:var(--muted);margin-top:2px;">00:00</div>
           <div id="myRoleMini" style="font-size:12px;color:var(--gold);margin-top:4px;">دورك: مخفي</div>
           <button id="showRoleBtn" class="aqua-btn ghost" style="margin-top:8px;padding:6px 10px;font-size:11px;">بطاقتي</button>
+        </div>
+
+        <div id="nightVeil" class="night-veil hidden">
+          <div style="font-size:38px;margin-bottom:8px;">🌙</div>
+          <div id="veilTitle" style="font-size:17px;font-weight:900;color:#fff;">المدينة نائمة...</div>
+          <div id="veilSub" style="font-size:12.5px;color:var(--muted);margin-top:6px;">الشاشة والمايك مقفلان حتى انتهاء الدور الليلي</div>
         </div>
       </div>
     </section>
@@ -269,11 +290,18 @@
     })();
 
     const ROLES = {
-      godfather: { title: "العرّاب", icon: "👑", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص." },
-      mafia:     { title: "مافيا",  icon: "🗡️", desc: "تتعاون مع المافيا لتصفية المدينة." },
-      sniper:    { title: "قناص",   icon: "🎯", desc: "تمتلك رصاصة واحدة لإقصاء هدف." },
-      doctor:    { title: "طبيب",   icon: "🩺", desc: "تحمي لاعباً واحداً كل ليلة." },
+      godfather: { title: "العرّاب", icon: "👑", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص ويتحدث مع المافيا ليلاً." },
+      mafia:     { title: "مافيا",  icon: "🗡️", desc: "تتعاون مع المافيا لتصفية المدينة ليلاً." },
+      sniper:    { title: "قناص",   icon: "🎯", desc: "تمتلك رصاصة واحدة لإقصاء هدف في دورك الليلي." },
+      doctor:    { title: "طبيب",   icon: "🩺", desc: "تحمي لاعباً واحداً كل ليلة في دورك الليلي." },
       citizen:   { title: "مواطن",  icon: "🛡️", desc: "تشارك بالنقاش والتصويت لكشف المافيا." }
+    };
+
+    const TURN_ALLOWED = {
+      day:    ["godfather", "mafia", "sniper", "doctor", "citizen"],
+      mafia:  ["godfather", "mafia"],
+      sniper: ["sniper"],
+      doctor: ["doctor"]
     };
 
     const $ = (id) => document.getElementById(id);
@@ -282,6 +310,9 @@
     let seatCount = 8, seats = [], selectedSeat = null, mySeat = null, roomCode = "";
     const myId = "p_" + Math.random().toString(36).slice(2, 8);
     let myName = "Player1", myRole = "citizen", sniperUsed = false;
+    let currentChannel = "day", allowedRoles = TURN_ALLOWED.day;
+    let timerInterval = null, endsAt = 0;
+
     let ws = null, micStream = null, camStream = null, recorder = null, talking = false;
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -321,6 +352,51 @@
       return map;
     }
 
+    function canActNow() {
+      return allowedRoles.includes(myRole);
+    }
+
+    function applyNightTurn(channel, roles, newEndsAt) {
+      currentChannel = channel || "day";
+      allowedRoles = Array.isArray(roles) && roles.length ? roles : (TURN_ALLOWED[currentChannel] || TURN_ALLOWED.day);
+      $("nightTurnSelect").value = currentChannel;
+
+      const permitted = canActNow();
+      if (currentChannel === "day") {
+        $("phaseTitle").textContent = "☀️ النهار";
+        $("nightVeil").classList.add("hidden");
+        $("pttBtn").disabled = false;
+        $("voteBtn").disabled = false;
+        $("powerBtn").disabled = false;
+      } else if (permitted) {
+        $("phaseTitle").textContent = `🌙 دورك (${currentChannel})`;
+        $("nightVeil").classList.add("hidden");
+        $("pttBtn").disabled = false;
+        $("voteBtn").disabled = currentChannel !== "mafia";
+        $("powerBtn").disabled = false;
+        $("powerBtn").textContent = currentChannel === "sniper" ? "🎯 إطلاق القنص" : currentChannel === "doctor" ? "🩺 حماية اللاعب" : "⚡ تنفيذ قدرة الدور";
+      } else {
+        stopPTT();
+        $("phaseTitle").textContent = "🌙 الليل";
+        $("veilTitle").textContent = "المدينة نائمة...";
+        $("veilSub").textContent = "تم إخفاء الطاولة وإغلاق المايك حتى ينتهي الدور الليلي";
+        $("nightVeil").classList.remove("hidden");
+        $("pttBtn").disabled = true;
+        $("voteBtn").disabled = true;
+        $("powerBtn").disabled = true;
+      }
+
+      clearInterval(timerInterval);
+      endsAt = newEndsAt || (Date.now() + (currentChannel === "day" ? 90000 : 30000));
+      timerInterval = setInterval(() => {
+        const rem = Math.max(0, Math.floor((endsAt - Date.now()) / 1000));
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        $("timerText").textContent = `${m}:${s}`;
+        if (rem <= 0) clearInterval(timerInterval);
+      }, 500);
+    }
+
     function renderArena() {
       const arena = $("arena");
       arena.querySelectorAll(".c-seat").forEach((el) => el.remove());
@@ -336,90 +412,3 @@
 
         const el = document.createElement("div");
         el.className = `c-seat ${selectedSeat === i ? "selected" : ""} ${seat.speaking ? "speaking" : ""} ${!seat.alive ? "dead" : ""}`;
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-
-        const isMe = seat.playerId === myId;
-        el.innerHTML = `<span class="label">${seat.playerId ? (isMe ? "أنت" : seat.name) : `#${i + 1}`}</span>`;
-
-        if (isMe && camStream) {
-          const vid = document.createElement("video");
-          vid.srcObject = camStream;
-          vid.muted = true;
-          vid.autoplay = true;
-          vid.playsInline = true;
-          el.prepend(vid);
-        }
-
-        el.onclick = () => {
-          if (!seat.playerId) {
-            seats.forEach((s) => { if (s.playerId === myId) { s.playerId = null; s.name = ""; } });
-            seat.playerId = myId; seat.name = myName; mySeat = i;
-            send({ type: "room_state", room: roomCode, seats });
-            renderArena();
-          } else {
-            selectedSeat = i;
-            renderArena();
-          }
-        };
-        arena.appendChild(el);
-      });
-    }
-
-    function send(obj) { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj)); }
-
-    function connectWS(cb) {
-      if (ws && ws.readyState === WebSocket.OPEN) return cb && cb();
-      ws = new WebSocket(SERVER_WSS);
-      ws.binaryType = "arraybuffer";
-      ws.onopen = () => { $("connDot").classList.add("ok"); $("connText").textContent = "متصل"; cb && cb(); };
-      ws.onclose = () => { $("connDot").classList.remove("ok"); $("connText").textContent = "منقطع"; stopPTT(); };
-      ws.onmessage = async (ev) => {
-        if (ev.data instanceof ArrayBuffer) {
-          try {
-            if (audioCtx.state === "suspended") await audioCtx.resume();
-            const buf = await audioCtx.decodeAudioData(ev.data.slice(0));
-            const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(audioCtx.destination); src.start();
-          } catch {}
-          return;
-        }
-        const d = JSON.parse(ev.data);
-        if (d.type === "room_state" && Array.isArray(d.seats)) { seats = d.seats; renderArena(); }
-        if (d.type === "ptt_state") { const s = seats.find((x) => x.playerId === d.playerId); if (s) s.speaking = !!d.speaking; renderArena(); }
-        if (d.type === "role_assignment" && d.assignments && d.assignments[myId]) {
-          myRole = d.assignments[myId]; sniperUsed = false; openRoleModal(myRole);
-        }
-      };
-    }
-
-    function enterRoom(code, isCreate) {
-      roomCode = code.toUpperCase();
-      myName = ($("nameInput").value || "Player").trim();
-      initSeats(seatCount);
-      seats[0].playerId = myId; seats[0].name = myName; mySeat = 0;
-      $("roomCodeText").textContent = roomCode;
-      $("lobbyCard").classList.add("hidden");
-      $("roomCard").classList.remove("hidden");
-      $("dock").classList.remove("hidden");
-      renderArena();
-      connectWS(() => {
-        send({ type: isCreate ? "create_room" : "join_room", room: roomCode, playerId: myId, name: myName, seatCount });
-        send({ type: "room_state", room: roomCode, seats });
-      });
-    }
-
-    async function startPTT() {
-      if (talking) return;
-      try {
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        micStream = micStream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-        talking = true;
-        $("pttBtn").classList.add("live");
-        $("pttBtn").textContent = "🔴 يتحدث الآن... أفلت للإغلاق";
-        if (seats[mySeat]) seats[mySeat].speaking = true;
-        renderArena();
-        send({ type: "ptt_state", room: roomCode, playerId: myId, speaking: true });
-        recorder = new MediaRecorder(micStream);
-        recorder.ondataavailable = async (e) => { if (e.data.size && talking && ws?.readyState === 1) ws.send(await e.data.arrayBuffer()); };
-        recorder.start(220);
-      } catch (e) { talking = false; $("pttBtn").classList.remove("live"
