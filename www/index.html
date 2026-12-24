@@ -6,13 +6,13 @@
   <title>Mafia Aqua 2027</title>
   <style>
     :root {
-      --bg: #040914;
+      --bg: #030812;
       --water-1: #00d4ff;
       --water-2: #0077b6;
       --crimson: #ff2a55;
-      --panel: rgba(7, 19, 38, 0.78);
+      --panel: rgba(7, 20, 40, 0.8);
       --border: rgba(0, 212, 255, 0.24);
-      --text: #eef9ff;
+      --text: #effaff;
       --muted: #93b8cf;
       --gold: #ffd166;
       --ok: #06d6a0;
@@ -21,70 +21,71 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; min-height: 100dvh; overflow-x: hidden;
-      background: radial-gradient(circle at 50% 0%, #0d2b4d, var(--bg) 65%);
+      background: radial-gradient(circle at 50% 0%, #0d2b4d, var(--bg) 68%);
       color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     #aquaCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-    /* شاشة الترحيب والقوانين */
+    /* واجهة الدخول (Deep Aqua Portal) */
     .welcome {
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: linear-gradient(180deg, rgba(4,12,26,0.92), rgba(2,6,14,0.97));
+      background: radial-gradient(circle at 50% 25%, rgba(0, 212, 255, 0.16), rgba(2, 6, 14, 0.96) 72%);
       transition: opacity .55s ease, transform .55s ease;
     }
     .welcome.out { opacity: 0; transform: scale(1.05); pointer-events: none; }
     .welcome-box {
-      width: 100%; max-width: 500px; max-height: 92dvh; overflow-y: auto;
+      width: 100%; max-width: 510px; max-height: 92dvh; overflow-y: auto;
       padding: 24px; border-radius: 30px;
       background: var(--panel); border: 1px solid var(--border);
-      backdrop-filter: blur(20px); box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+      backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,0.7);
     }
-    .rules { display: grid; gap: 8px; margin: 14px 0 18px; font-size: 13px; color: var(--muted); }
+    .deck-preview {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0;
+    }
+    .deck-card {
+      padding: 12px 8px; border-radius: 18px; text-align: center;
+      background: linear-gradient(160deg, rgba(0,212,255,0.14), rgba(4,14,28,0.9));
+      border: 1px solid rgba(0,212,255,0.28); font-size: 12px; font-weight: 800;
+    }
+    .rules { display: grid; gap: 8px; margin: 12px 0 18px; font-size: 12.5px; color: var(--muted); }
     .rule-item {
-      padding: 10px 12px; border-radius: 16px;
+      padding: 9px 12px; border-radius: 16px;
       background: rgba(0, 212, 255, 0.07); border: 1px solid rgba(0, 212, 255, 0.16);
     }
 
     .app {
-      position: relative; z-index: 2; max-width: 620px; margin: 0 auto;
+      position: relative; z-index: 2; max-width: 630px; margin: 0 auto;
       padding: 14px; min-height: 100dvh; display: flex; flex-direction: column; gap: 12px;
     }
-
     .glass {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 26px; padding: 16px; backdrop-filter: blur(18px);
       box-shadow: 0 18px 45px rgba(0,0,0,0.45);
     }
-
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 22px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 22px; gap: 8px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); display: inline-block; margin-left: 8px; }
     .dot.ok { background: var(--ok); box-shadow: 0 0 12px var(--ok); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .seat-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .choice-btn {
-      padding: 12px; border-radius: 16px; border: 1px solid var(--border);
-      background: rgba(0, 212, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer;
-    }
-    .choice-btn.active {
-      background: linear-gradient(135deg, var(--water-1), var(--water-2));
-      color: #031322; border-color: #9beeff;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select {
-      width: 100%; padding: 12px 14px; border-radius: 16px;
-      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.85); color: var(--text); font-size: 15px;
+      width: 100%; padding: 11px 13px; border-radius: 16px;
+      border: 1px solid var(--border); background: rgba(3, 12, 25, 0.88); color: var(--text); font-size: 14.5px;
     }
 
+    .choice-btn {
+      padding: 11px; border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(0, 212, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #031322; border-color: #9beeff; }
+
     .aqua-btn {
-      position: relative; overflow: hidden; border: 0; border-radius: 18px;
-      padding: 13px 16px; font-size: 15px; font-weight: 800; color: #031322; cursor: pointer;
-      background: linear-gradient(135deg, #48cae4, #0096c7);
-      box-shadow: 0 10px 26px rgba(0, 180, 216, 0.35);
-      transition: transform .14s ease, opacity .2s ease;
+      border: 0; border-radius: 18px; padding: 12px 14px; font-size: 14.5px; font-weight: 800;
+      color: #031322; cursor: pointer; background: linear-gradient(135deg, #48cae4, #0096c7);
+      box-shadow: 0 10px 26px rgba(0, 180, 216, 0.32); transition: transform .14s ease, opacity .2s ease;
     }
     .aqua-btn:active { transform: scale(0.96); }
     .aqua-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -94,32 +95,31 @@
 
     /* الطاولة الدائرية */
     .arena {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 440px;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 430px;
       margin: 12px auto; border-radius: 50%; overflow: hidden;
-      background: radial-gradient(circle, rgba(0,212,255,0.14), rgba(2,10,22,0.88) 72%);
+      background: radial-gradient(circle, rgba(0,212,255,0.14), rgba(2,10,22,0.9) 72%);
       border: 1.5px solid rgba(0, 212, 255, 0.28);
     }
     .arena-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
       width: 42%; aspect-ratio: 1 / 1; border-radius: 50%; z-index: 2;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 10px; background: rgba(5, 18, 36, 0.88); border: 1px solid var(--border);
+      padding: 10px; background: rgba(5, 18, 36, 0.9); border: 1px solid var(--border);
     }
-
     .c-seat {
-      position: absolute; width: 74px; height: 74px; margin: -37px; z-index: 3;
+      position: absolute; width: 72px; height: 72px; margin: -36px; z-index: 3;
       border-radius: 50%; overflow: hidden; cursor: pointer;
       background: rgba(8, 25, 48, 0.92); border: 2px solid var(--border);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+      transition: transform .15s ease, border-color .2s ease;
     }
     .c-seat.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,209,102,0.35); }
     .c-seat.speaking { border-color: var(--ok); box-shadow: 0 0 22px rgba(6,214,160,0.75); }
     .c-seat.dead { opacity: .35; filter: grayscale(1); }
     .c-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.58); padding: 1px 6px; border-radius: 999px; }
+    .c-seat .label { position: relative; z-index: 2; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.6); padding: 1px 6px; border-radius: 999px; }
+    .c-seat .vbadge { position: relative; z-index: 2; font-size: 9.5px; color: var(--gold); font-weight: 900; }
 
-    /* ستارة إخفاء الشاشة الليلية لغير أصحاب الدور */
     .night-veil {
       position: absolute; inset: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -128,14 +128,13 @@
       backdrop-filter: blur(12px);
     }
 
-    /* بطاقة الدور المنبثقة */
     .modal {
       position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
       padding: 20px; background: rgba(0,0,0,0.78); backdrop-filter: blur(10px);
     }
-    .role-modal-card {
-      width: 100%; max-width: 360px; text-align: center; padding: 26px 20px;
-      border-radius: 28px; background: linear-gradient(160deg, #0b2442, #050c18);
+    .modal-card {
+      width: 100%; max-width: 420px; max-height: 86dvh; overflow-y: auto;
+      padding: 22px; border-radius: 28px; background: linear-gradient(160deg, #0b2442, #050c18);
       border: 1.5px solid var(--water-1); box-shadow: 0 0 50px rgba(0,212,255,0.32);
     }
 
@@ -149,32 +148,39 @@
 <body>
   <canvas id="aquaCanvas"></canvas>
 
-  <!-- واجهة الترحيب والقوانين -->
+  <!-- واجهة الدخول المائية -->
   <div id="welcomeScreen" class="welcome">
     <div class="welcome-box">
-      <svg width="72" height="72" viewBox="0 0 72 72" style="display:block;margin:0 auto 10px;">
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#48cae4"/><stop offset="100%" stop-color="#ff2a55"/></linearGradient></defs>
-        <circle cx="36" cy="36" r="32" fill="none" stroke="url(#g1)" stroke-width="3"/>
-        <path d="M36 16 C48 31, 52 40, 52 46 A16 16 0 0 1 20 46 C20 40, 24 31, 36 16 Z" fill="url(#g1)" opacity="0.9"/>
-      </svg>
-      <h1 style="margin:0;text-align:center;font-size:26px;">MAFIA AQUA 2027</h1>
-      <p style="text-align:center;color:var(--muted);font-size:13.5px;">مرحباً بك في طاولة المافيا المائية — صوت، كاميرا مباشرة على مقعدك، وأدوار سرية وعزل ليلي.</p>
-
-      <div class="rules">
-        <div class="rule-item"><strong>👑 العرّاب:</strong> قائد المافيا؛ يظهر بريئاً عند الفحص ويتحدث مع المافيا ليلاً.</div>
-        <div class="rule-item"><strong>🗡️ المافيا:</strong> يتعاون فريق المافيا (2 مافيا في كل جولة) لتصفية المدينة.</div>
-        <div class="rule-item"><strong>🎯 القناص:</strong> يملك رصاصة حاسمة واحدة لإقصاء هدف في دوره الليلي.</div>
-        <div class="rule-item"><strong>🩺 الطبيب:</strong> يحمي لاعباً واحداً كل ليلة في دوره الليلي.</div>
-        <div class="rule-item"><strong>🌙 العزل الليلي:</strong> عند بدء دور فريق معين تُخفى الشاشة ويُغلق المايك عن بقية اللاعبين.</div>
+      <div style="text-align:center;">
+        <svg width="70" height="70" viewBox="0 0 72 72">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#48cae4"/><stop offset="100%" stop-color="#ff2a55"/></linearGradient></defs>
+          <circle cx="36" cy="36" r="32" fill="none" stroke="url(#g1)" stroke-width="3"/>
+          <path d="M36 16 C48 31, 52 40, 52 46 A16 16 0 0 1 20 46 C20 40, 24 31, 36 16 Z" fill="url(#g1)"/>
+        </svg>
+        <h1 style="margin:6px 0 4px;font-size:26px;">MAFIA AQUA 2027</h1>
+        <p style="margin:0;color:var(--muted);font-size:13px;">بوابة الغوص الصوتية — أدوار سرية، عزل ليلي، وتصويت حاسم.</p>
       </div>
 
-      <button id="startWelcomeBtn" class="aqua-btn" style="width:100%;padding:15px;">ابدأ اللعبة</button>
+      <div class="deck-preview">
+        <div class="deck-card">👑 العرّاب<br><span style="color:var(--muted);font-weight:600;">قائد المافيا</span></div>
+        <div class="deck-card">🎯 القناص<br><span style="color:var(--muted);font-weight:600;">رصاصة واحدة</span></div>
+        <div class="deck-card">🩺 الطبيب<br><span style="color:var(--muted);font-weight:600;">حماية ليلية</span></div>
+      </div>
+
+      <div class="rules">
+        <div class="rule-item"><strong>⚖️ الفوز:</strong> المدينة تفوز بإقصاء المافيا؛ المافيا تفوز بتساوي العدد أو التفوق.</div>
+        <div class="rule-item"><strong>🗳️ التصويت والتعادل:</strong> يتوفر خيار «امتناع»، وفي حال التعادل تُفتح جولة حسم.</div>
+        <div class="rule-item"><strong>🎙️ كلمة الوداع:</strong> للمقصي فرصة أخيرة قبل مغادرة المقعد.</div>
+        <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
+      </div>
+
+      <button id="startWelcomeBtn" class="aqua-btn" style="width:100%;padding:15px;">دخول البوابة</button>
     </div>
   </div>
 
-  <!-- بطاقة اختيار الدور المنبثقة -->
+  <!-- بطاقة الدور المنبثقة -->
   <div id="roleModal" class="modal hidden">
-    <div class="role-modal-card">
+    <div class="modal-card" style="text-align:center;">
       <div style="font-size:12px;color:var(--water-1);font-weight:800;">بطاقة السيرفر السرية</div>
       <div id="roleModalIcon" style="font-size:52px;margin:10px 0;">🎭</div>
       <h2 id="roleModalTitle" style="margin:0 0 6px;">تم اختيارك كـ مواطن</h2>
@@ -183,22 +189,44 @@
     </div>
   </div>
 
+  <!-- ملخص نهاية المباراة -->
+  <div id="endModal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="endTitle" style="margin:0 0 6px;text-align:center;">انتهت المباراة</h2>
+      <p id="endSubtitle" style="margin:0 0 12px;text-align:center;color:var(--muted);font-size:13px;"></p>
+      <div id="endRoster" style="display:grid;gap:6px;margin-bottom:14px;font-size:13px;"></div>
+      <button id="closeEndModalBtn" class="aqua-btn" style="width:100%;">إغلاق الملخص</button>
+    </div>
+  </div>
+
   <div class="app">
     <div class="glass topbar">
       <div style="font-weight:900;"><span id="connDot" class="dot"></span>Mafia Aqua</div>
-      <span id="connText" style="font-size:12px;color:var(--muted);">غير متصل</span>
+      <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);">
+        <span id="pingText">Ping: --</span>
+        <span id="connText">غير متصل</span>
+      </div>
     </div>
 
-    <!-- شاشة اختيار المقاعد والغرفة -->
+    <!-- إعداد الغرفة -->
     <section id="lobbyCard" class="glass">
-      <h2 style="margin:0 0 6px;">إعداد الغرفة</h2>
-      <div style="margin-bottom:10px;">
-        <label>اسم اللاعب</label>
-        <input id="nameInput" value="Player1" />
+      <h2 style="margin:0 0 8px;">إعداد الغرفة</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>اسم اللاعب</label>
+          <input id="nameInput" value="Player1" />
+        </div>
+        <div>
+          <label>كشف الدور عند الموت</label>
+          <select id="revealOnDeathSelect">
+            <option value="true">نعم (يُكشف الدور)</option>
+            <option value="false">لا (يبقى سرياً)</option>
+          </select>
+        </div>
       </div>
 
-      <label>اختر عدد المقاعد قبل البدء</label>
-      <div class="seat-choices" style="margin-bottom:12px;">
+      <label>اختر عدد المقاعد</label>
+      <div class="grid-3" style="margin-bottom:12px;">
         <button type="button" class="choice-btn" data-seats="6">6 مقاعد</button>
         <button type="button" class="choice-btn active" data-seats="8">8 مقاعد</button>
         <button type="button" class="choice-btn" data-seats="12">12 مقعد</button>
@@ -213,7 +241,6 @@
           <button id="joinBtn" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
         </div>
       </div>
-
       <button id="createBtn" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
     </section>
 
@@ -225,15 +252,17 @@
           <button id="copyBtn" class="aqua-btn ghost" style="padding:7px 11px;font-size:12px;">نسخ</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="dealBtn" class="aqua-btn" style="padding:8px 13px;font-size:12.5px;">توزيع الأدوار</button>
+          <button id="dealBtn" class="aqua-btn" style="padding:8px 12px;font-size:12px;">توزيع الأدوار</button>
           <select id="nightTurnSelect" style="width:auto;padding:7px 10px;font-size:12px;border-radius:12px;">
-            <option value="day">☀️ النهار (الكل)</option>
-            <option value="mafia">🗡️ دور المافيا والعرّاب</option>
-            <option value="sniper">🎯 دور القناص</option>
-            <option value="doctor">🩺 دور الطبيب</option>
+            <option value="day">☀️ النهار</option>
+            <option value="mafia">🗡️ المافيا/العرّاب</option>
+            <option value="sniper">🎯 القناص</option>
+            <option value="doctor">🩺 الطبيب</option>
           </select>
-          <button id="camBtn" class="aqua-btn ghost" style="padding:8px 12px;font-size:12.5px;">📷 كاميرا</button>
-          <button id="leaveBtn" class="aqua-btn crimson" style="padding:8px 11px;font-size:12.5px;">خروج</button>
+          <button id="resolveVoteBtn" class="aqua-btn gold" style="padding:8px 11px;font-size:12px;">حسم التصويت</button>
+          <button id="endMatchBtn" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">إنهاء</button>
+          <button id="camBtn" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷</button>
+          <button id="leaveBtn" class="aqua-btn crimson" style="padding:8px 11px;font-size:12px;">خروج</button>
         </div>
       </div>
 
@@ -255,9 +284,10 @@
 
     <div id="dock" class="glass dock hidden">
       <button id="pttBtn" class="aqua-btn ptt">🎙️ اضغط واستمر للتحدث (إفلات = إغلاق)</button>
-      <div class="grid-2">
-        <button id="voteBtn" class="aqua-btn ghost">🗳️ تصويت على المحدد</button>
-        <button id="powerBtn" class="aqua-btn crimson">⚡ تنفيذ قدرة الدور</button>
+      <div class="grid-3">
+        <button id="voteBtn" class="aqua-btn ghost">🗳️ تصويت</button>
+        <button id="abstainBtn" class="aqua-btn ghost">✋ امتناع</button>
+        <button id="powerBtn" class="aqua-btn crimson">⚡ قدرة</button>
       </div>
       <div id="logBox" class="log">جاهز...</div>
     </div>
@@ -266,37 +296,32 @@
   <script>
     const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
 
-    // موجات مائية متحركة
-    const c = document.getElementById("aquaCanvas");
-    const ctx = c.getContext("2d");
+    // موجات مائية
+    const c = document.getElementById("aquaCanvas"), ctx = c.getContext("2d");
     let wt = 0;
     const resize = () => { c.width = innerWidth; c.height = innerHeight; };
     addEventListener("resize", resize); resize();
     (function draw() {
-      wt += 0.02;
-      ctx.clearRect(0, 0, c.width, c.height);
+      wt += 0.02; ctx.clearRect(0, 0, c.width, c.height);
       [0.72, 0.82, 0.91].forEach((ratio, i) => {
-        ctx.beginPath();
-        ctx.moveTo(0, c.height);
+        ctx.beginPath(); ctx.moveTo(0, c.height);
         for (let x = 0; x <= c.width; x += 16) {
           const y = c.height * ratio + Math.sin(x * 0.007 + wt * (i + 1) * 0.7) * (14 + i * 5);
           ctx.lineTo(x, y);
         }
         ctx.lineTo(c.width, c.height); ctx.closePath();
-        ctx.fillStyle = `rgba(0, ${170 + i * 25}, 255, ${0.14 - i * 0.03})`;
-        ctx.fill();
+        ctx.fillStyle = `rgba(0, ${170 + i * 25}, 255, ${0.14 - i * 0.03})`; ctx.fill();
       });
       requestAnimationFrame(draw);
     })();
 
     const ROLES = {
-      godfather: { title: "العرّاب", icon: "👑", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص ويتحدث مع المافيا ليلاً." },
-      mafia:     { title: "مافيا",  icon: "🗡️", desc: "تتعاون مع المافيا لتصفية المدينة ليلاً." },
-      sniper:    { title: "قناص",   icon: "🎯", desc: "تمتلك رصاصة واحدة لإقصاء هدف في دورك الليلي." },
-      doctor:    { title: "طبيب",   icon: "🩺", desc: "تحمي لاعباً واحداً كل ليلة في دورك الليلي." },
-      citizen:   { title: "مواطن",  icon: "🛡️", desc: "تشارك بالنقاش والتصويت لكشف المافيا." }
+      godfather: { title: "العرّاب", icon: "👑", team: "mafia", desc: "قائد المافيا؛ يظهر بريئاً عند الفحص." },
+      mafia:     { title: "مافيا",  icon: "🗡️", team: "mafia", desc: "تتعاون مع المافيا لتصفية المدينة." },
+      sniper:    { title: "قناص",   icon: "🎯", team: "town",  desc: "رصاصة واحدة لإقصاء هدف ليلاً." },
+      doctor:    { title: "طبيب",   icon: "🩺", team: "town",  desc: "تحمي لاعباً واحداً كل ليلة." },
+      citizen:   { title: "مواطن",  icon: "🛡️", team: "town",  desc: "تشارك بالنقاش والتصويت." }
     };
-
     const TURN_ALLOWED = {
       day:    ["godfather", "mafia", "sniper", "doctor", "citizen"],
       mafia:  ["godfather", "mafia"],
@@ -310,10 +335,11 @@
     let seatCount = 8, seats = [], selectedSeat = null, mySeat = null, roomCode = "";
     const myId = "p_" + Math.random().toString(36).slice(2, 8);
     let myName = "Player1", myRole = "citizen", sniperUsed = false;
-    let currentChannel = "day", allowedRoles = TURN_ALLOWED.day;
-    let timerInterval = null, endsAt = 0;
+    let revealOnDeath = true, votes = {}, tieCandidates = null, lastDoctorTarget = null;
+    let currentChannel = "day", allowedRoles = TURN_ALLOWED.day, timerInterval = null, endsAt = 0;
 
-    let ws = null, micStream = null, camStream = null, recorder = null, talking = false;
+    let ws = null, reconnectTimer = null, pingStart = 0, manualLeave = false;
+    let micStream = null, camStream = null, recorder = null, talking = false;
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     document.querySelectorAll(".choice-btn").forEach((btn) => {
@@ -326,7 +352,8 @@
 
     function initSeats(n) {
       seatCount = n;
-      seats = Array.from({ length: n }, (_, i) => ({ index: i, playerId: null, name: "", alive: true, speaking: false }));
+      seats = Array.from({ length: n }, (_, i) => ({ index: i, playerId: null, name: "", alive: true, speaking: false, roleKey: null }));
+      votes = {}; tieCandidates = null;
     }
 
     function openRoleModal(roleKey) {
@@ -352,63 +379,17 @@
       return map;
     }
 
-    function canActNow() {
-      return allowedRoles.includes(myRole);
-    }
+    function canActNow() { return allowedRoles.includes(myRole); }
 
     function applyNightTurn(channel, roles, newEndsAt) {
       currentChannel = channel || "day";
       allowedRoles = Array.isArray(roles) && roles.length ? roles : (TURN_ALLOWED[currentChannel] || TURN_ALLOWED.day);
       $("nightTurnSelect").value = currentChannel;
-
       const permitted = canActNow();
+
       if (currentChannel === "day") {
-        $("phaseTitle").textContent = "☀️ النهار";
+        $("phaseTitle").textContent = tieCandidates ? "⚖️ إعادة تصويت" : "☀️ النهار";
         $("nightVeil").classList.add("hidden");
-        $("pttBtn").disabled = false;
-        $("voteBtn").disabled = false;
-        $("powerBtn").disabled = false;
+        $("pttBtn").disabled = false; $("voteBtn").disabled = false; $("abstainBtn").disabled = false; $("powerBtn").disabled = false;
       } else if (permitted) {
-        $("phaseTitle").textContent = `🌙 دورك (${currentChannel})`;
-        $("nightVeil").classList.add("hidden");
-        $("pttBtn").disabled = false;
-        $("voteBtn").disabled = currentChannel !== "mafia";
-        $("powerBtn").disabled = false;
-        $("powerBtn").textContent = currentChannel === "sniper" ? "🎯 إطلاق القنص" : currentChannel === "doctor" ? "🩺 حماية اللاعب" : "⚡ تنفيذ قدرة الدور";
-      } else {
-        stopPTT();
-        $("phaseTitle").textContent = "🌙 الليل";
-        $("veilTitle").textContent = "المدينة نائمة...";
-        $("veilSub").textContent = "تم إخفاء الطاولة وإغلاق المايك حتى ينتهي الدور الليلي";
-        $("nightVeil").classList.remove("hidden");
-        $("pttBtn").disabled = true;
-        $("voteBtn").disabled = true;
-        $("powerBtn").disabled = true;
-      }
-
-      clearInterval(timerInterval);
-      endsAt = newEndsAt || (Date.now() + (currentChannel === "day" ? 90000 : 30000));
-      timerInterval = setInterval(() => {
-        const rem = Math.max(0, Math.floor((endsAt - Date.now()) / 1000));
-        const m = String(Math.floor(rem / 60)).padStart(2, "0");
-        const s = String(rem % 60).padStart(2, "0");
-        $("timerText").textContent = `${m}:${s}`;
-        if (rem <= 0) clearInterval(timerInterval);
-      }, 500);
-    }
-
-    function renderArena() {
-      const arena = $("arena");
-      arena.querySelectorAll(".c-seat").forEach((el) => el.remove());
-      const rect = arena.getBoundingClientRect();
-      const radius = (rect.width || 360) * 0.39;
-      const cx = (rect.width || 360) / 2;
-      const cy = (rect.height || 360) / 2;
-
-      seats.forEach((seat, i) => {
-        const angle = (i / seatCount) * Math.PI * 2 - Math.PI / 2;
-        const x = cx + Math.cos(angle) * radius;
-        const y = cy + Math.sin(angle) * radius;
-
-        const el = document.createElement("div");
-        el.className = `c-seat ${selectedSeat === i ? "selected" : ""} ${seat.speaking ? "speaking" : ""} ${!seat.alive ? "dead" : ""}`;
+        $("phaseTitle").textContent = `🌙 دورك (
