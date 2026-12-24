@@ -1,3 +1,4 @@
+
 name: Build Signed AAB & Debug APK
 
 on:
@@ -33,13 +34,13 @@ jobs:
             npm install
           fi
 
-      - name: Sync Capacitor Android
+      - name: Ensure Capacitor Android platform exists
         run: |
-          if [ -d android ]; then
-            npx cap sync android
-          else
-            echo "No android folder in repo; skipping cap sync"
+          set -e
+          if [ ! -d android ]; then
+            npx cap add android
           fi
+          npx cap sync android
 
       - name: Decode Release Keystore
         env:
@@ -58,7 +59,6 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_B64" | tr -d '\n\r ' | base64 -d > android/app/release.keystore
           cp android/app/release.keystore android/release.keystore
 
-          echo "Verify keystore entries:"
           keytool -list -keystore android/app/release.keystore \
             -alias "$ANDROID_KEY_ALIAS" \
             -storepass "$ANDROID_STORE_PASS" \
@@ -78,24 +78,41 @@ jobs:
           keyPassword=${ANDROID_KEY_PASS}
           EOF
 
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/build.gradle";
+            let g = fs.readFileSync(p, "utf8");
+            if (!g.includes("signingConfigs")) {
+              g = g.replace(
+                /buildTypes\s*\{/,
+                `signingConfigs {
+        release {
+            storeFile file("release.keystore")
+            storePassword System.getenv("ANDROID_STORE_PASS") ?: ""
+            keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: ""
+            keyPassword System.getenv("ANDROID_KEY_PASS") ?: ""
+        }
+    }
+    buildTypes {`
+              );
+            }
+            g = g.replace(
+              /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
+              "$1\n            signingConfig signingConfigs.release"
+            );
+            fs.writeFileSync(p, g, "utf8");
+          '
+
       - name: Build Debug APK & Signed Release AAB
         env:
-          ORG_GRADLE_PROJECT_ANDROID_STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
-          ORG_GRADLE_PROJECT_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ORG_GRADLE_PROJECT_ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          ANDROID_STORE_PASS: ${{ secrets.ANDROID_STORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
           set -e
-          if [ ! -f android/gradlew ]; then
-            echo "ERROR: android/gradlew not found"
-            exit 1
-          fi
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease \
-            -Pandroid.injected.signing.store.file=release.keystore \
-            -Pandroid.injected.signing.store.password="$ORG_GRADLE_PROJECT_ANDROID_STORE_PASS" \
-            -Pandroid.injected.signing.key.alias="$ORG_GRADLE_PROJECT_ANDROID_KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$ORG_GRADLE_PROJECT_ANDROID_KEY_PASS"
+          ./gradlew assembleDebug bundleRelease
 
       - name: Clean Keystore before Upload
         if: always()
