@@ -60,6 +60,27 @@ jobs:
           npx cap sync android
           ls -la android/app/src/main/assets/public/
 
+      - name: Add camera & audio permissions
+        run: |
+          set -e
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 - <<'EOF'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          perms = [
+              '<uses-permission android:name="android.permission.CAMERA" />',
+              '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+              '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+          ]
+          for perm in perms:
+              if perm not in txt:
+                  txt = txt.replace("<application", perm + "\n    <application", 1)
+          p.write_text(txt, encoding="utf-8")
+          EOF
+          fi
+
       - name: Cache Gradle packages & wrapper
         uses: actions/cache@v4
         with:
