@@ -355,7 +355,5 @@ $("playerName").onchange=()=>toast("لتغيير الاسم، غادر الغر�
 const saved=localStorage.getItem("mafiaAquaRoom");if(saved){$("roomCodeInput").value=saved;connect().then(()=>send({type:"join_room",roomId:saved,name:$("entryName").value})).catch(()=>{})}
 })();
 </script>
-
-</script>
 </body>
 </html>
