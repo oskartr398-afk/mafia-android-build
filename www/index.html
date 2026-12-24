@@ -10,7 +10,7 @@
       --water-1: #00d4ff;
       --water-2: #0077b6;
       --crimson: #ff2a55;
-      --panel: rgba(6, 18, 38, 0.76);
+      --panel: rgba(6, 18, 38, 0.8);
       --border: rgba(0, 212, 255, 0.28);
       --text: #effaff;
       --muted: #9ec5dc;
@@ -21,15 +21,14 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; min-height: 100dvh; overflow-x: hidden;
-      background: var(--bg);
-      color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* خلفية ألوان مائية ناعمة وسلسة (أزرق غامق + أحمر) */
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(circle at 15% 18%, rgba(0, 119, 182, 0.34), transparent 52%),
+        radial-gradient(circle at 16% 18%, rgba(0, 119, 182, 0.34), transparent 52%),
         radial-gradient(circle at 86% 24%, rgba(255, 42, 85, 0.24), transparent 50%),
         radial-gradient(circle at 50% 92%, rgba(3, 62, 138, 0.36), #020611 72%);
     }
@@ -61,14 +60,13 @@
       z-index: 1; pointer-events: none; opacity: 0.85;
     }
 
-    /* بوابة الدخول + عداد 6 ثواني */
     .welcome {
       position: fixed; inset: 0; z-index: 40;
       display: flex; align-items: center; justify-content: center; padding: 18px;
-      background: rgba(2, 6, 14, 0.78); backdrop-filter: blur(12px);
-      transition: opacity .35s ease, transform .35s ease;
+      background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(12px);
+      transition: opacity .3s ease, transform .3s ease;
     }
-    .welcome.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    .welcome.out { opacity: 0; transform: scale(1.03); pointer-events: none; }
     .welcome-box {
       width: 100%; max-width: 510px; max-height: 92dvh; overflow-y: auto;
       padding: 24px; border-radius: 30px;
@@ -108,57 +106,98 @@
       border: 1px solid var(--border); background: rgba(3, 12, 25, 0.88); color: var(--text); font-size: 14.5px;
     }
 
-    /* مبدّل مائي لكشف الدور عند الموت */
+    /* مبدّل مائي انزلاقي سلس (بدون إيموجي) */
     .aqua-toggle {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
-      border-radius: 18px; background: rgba(2, 10, 22, 0.9);
-      border: 1px solid rgba(0, 212, 255, 0.32);
+      position: relative;
+      display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
+      border-radius: 18px; background: rgba(2, 10, 22, 0.92);
+      border: 1px solid rgba(0, 212, 255, 0.34);
+      overflow: hidden;
+    }
+    .aqua-thumb {
+      position: absolute; top: 4px; bottom: 4px; right: 4px;
+      width: calc(50% - 4px); border-radius: 14px;
+      background: linear-gradient(135deg, rgba(114, 239, 221, 0.92), rgba(0, 150, 199, 0.92));
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.45), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .aqua-toggle.is-secret .aqua-thumb {
+      transform: translateX(-100%);
     }
     .toggle-pill {
+      position: relative; z-index: 1;
       border: 0; border-radius: 14px; padding: 10px 6px; font-size: 12.5px; font-weight: 800;
       color: var(--muted); background: transparent; cursor: pointer; white-space: nowrap;
-      transition: all .2s ease;
+      transition: color .2s ease;
     }
-    .toggle-pill.active {
-      color: #031524;
-      background: linear-gradient(135deg, #72efdd, #0096c7);
-      box-shadow: 0 0 16px rgba(0, 212, 255, 0.45);
-    }
+    .toggle-pill.active { color: #031524; }
 
     .choice-btn {
+      position: relative; overflow: hidden;
       padding: 11px; border-radius: 16px; border: 1px solid var(--border);
-      background: rgba(0, 212, 255, 0.08); color: var(--text); font-weight: 800; cursor: pointer;
+      background: linear-gradient(180deg, rgba(0, 212, 255, 0.14), rgba(2, 16, 36, 0.85));
+      color: var(--text); font-weight: 800; cursor: pointer;
+      transition: transform .18s ease, box-shadow .25s ease, border-color .25s ease;
     }
-    .choice-btn.active { background: linear-gradient(135deg, var(--water-1), var(--water-2)); color: #031322; border-color: #9beeff; }
+    .choice-btn.active {
+      background: linear-gradient(135deg, rgba(72, 202, 228, 0.9), rgba(0, 119, 182, 0.92));
+      color: #031322; border-color: #9beeff;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
 
+    /* أزرار مائية بلمعة وتموّج سلس */
     .aqua-btn {
+      position: relative; overflow: hidden;
       border: 0; border-radius: 18px; padding: 12px 14px; font-size: 14px; font-weight: 800;
       color: #031322; cursor: pointer;
-      background: linear-gradient(135deg, #48cae4, #0077b6);
-      box-shadow: 0 10px 26px rgba(0, 150, 199, 0.32); transition: transform .14s ease, opacity .2s ease;
+      background: linear-gradient(135deg, rgba(72, 202, 228, 0.95), rgba(0, 119, 182, 0.95));
+      box-shadow: 0 10px 26px rgba(0, 150, 199, 0.32), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: transform .18s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, box-shadow .25s ease;
+    }
+    .aqua-btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%);
+      transform: translateX(-140%); transition: transform .65s ease; pointer-events: none;
     }
     .aqua-btn:active { transform: scale(0.96); }
+    .aqua-btn:active::before { transform: translateX(140%); }
     .aqua-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .aqua-btn.ghost { background: rgba(0, 212, 255, 0.14); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
-    .aqua-btn.crimson { background: linear-gradient(135deg, #ff2a55, #800f2f); color: #fff; }
-    .aqua-btn.gold { background: linear-gradient(135deg, #ffd166, #d97706); color: #120c02; }
-
-    /* شريط مراحل مائي حديث (بديل قائمة أندرويد الرمادية) */
-    .phase-bar {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;
+    .aqua-btn.ghost {
+      background: linear-gradient(180deg, rgba(0, 212, 255, 0.18), rgba(4, 20, 42, 0.86));
+      color: var(--text); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
     }
+    .aqua-btn.crimson {
+      background: linear-gradient(135deg, rgba(255, 42, 85, 0.95), rgba(128, 15, 47, 0.95));
+      color: #fff; box-shadow: 0 10px 26px rgba(255, 42, 85, 0.28), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .aqua-btn.gold {
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.96), rgba(217, 119, 6, 0.96));
+      color: #120c02; box-shadow: 0 10px 24px rgba(255, 209, 102, 0.25), inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    .aqua-ripple {
+      position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.45); pointer-events: none;
+      animation: rippleWave .55s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    @keyframes rippleWave {
+      to { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+    }
+
+    .phase-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .phase-pill {
+      position: relative; overflow: hidden;
       border: 1px solid var(--border); border-radius: 14px; padding: 8px 6px;
-      background: rgba(4, 16, 34, 0.8); color: var(--muted); font-size: 11.5px; font-weight: 800;
-      cursor: pointer; text-align: center;
+      background: linear-gradient(180deg, rgba(0, 212, 255, 0.12), rgba(4, 16, 34, 0.88));
+      color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+      transition: all .22s ease;
     }
     .phase-pill.active {
       color: #031322; border-color: #9beeff;
-      background: linear-gradient(135deg, #48cae4, #00b4d8);
-      box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+      background: linear-gradient(135deg, rgba(72, 202, 228, 0.95), rgba(0, 180, 216, 0.95));
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.5);
     }
 
-    /* الطاولة الدائرية الكبيرة مع المقاعد */
     .arena {
       position: relative; width: 100%; max-width: 490px; aspect-ratio: 1 / 1;
       margin: 14px auto 6px; border-radius: 50%; overflow: visible;
@@ -188,16 +227,12 @@
     .c-seat .label { position: relative; z-index: 2; font-size: 10.5px; font-weight: 800; background: rgba(0,0,0,0.68); padding: 2px 7px; border-radius: 999px; }
     .c-seat .vbadge { position: relative; z-index: 2; font-size: 9.5px; color: var(--gold); font-weight: 900; margin-top: 2px; }
 
-    /* نافذة فيديو واضحة أسفل الطاولة عند تفعيل الكاميرا */
     .cam-strip {
       margin-top: 10px; border-radius: 20px; overflow: hidden;
       border: 1px solid var(--border); background: rgba(2, 10, 22, 0.9);
       display: flex; align-items: center; gap: 10px; padding: 8px 12px;
     }
-    .cam-strip video {
-      width: 96px; height: 72px; border-radius: 14px; object-fit: cover; transform: scaleX(-1);
-      background: #000;
-    }
+    .cam-strip video { width: 96px; height: 72px; border-radius: 14px; object-fit: cover; transform: scaleX(-1); background: #000; }
 
     .night-veil {
       position: absolute; inset: 0; z-index: 15;
@@ -231,7 +266,6 @@
   </div>
   <canvas id="aquaCanvas"></canvas>
 
-  <!-- بوابة الدخول + عداد 6 ثواني -->
   <div id="welcomeScreen" class="welcome">
     <div class="welcome-box">
       <div style="text-align:center;">
@@ -245,36 +279,34 @@
       </div>
 
       <div class="deck-preview">
-        <div class="deck-card">👑 العرّاب<br><span style="color:var(--muted);font-weight:600;">قائد المافيا</span></div>
-        <div class="deck-card">🎯 القناص<br><span style="color:var(--muted);font-weight:600;">رصاصة واحدة</span></div>
-        <div class="deck-card">🩺 الطبيب<br><span style="color:var(--muted);font-weight:600;">حماية ليلية</span></div>
+        <div class="deck-card">العرّاب<br><span style="color:var(--muted);font-weight:600;">قائد المافيا</span></div>
+        <div class="deck-card">القناص<br><span style="color:var(--muted);font-weight:600;">رصاصة واحدة</span></div>
+        <div class="deck-card">الطبيب<br><span style="color:var(--muted);font-weight:600;">حماية ليلية</span></div>
       </div>
 
       <div class="rules">
-        <div class="rule-item"><strong>⚖️ الفوز:</strong> المدينة تفوز بإقصاء المافيا؛ المافيا تفوز بتساوي العدد أو التفوق.</div>
-        <div class="rule-item"><strong>🗳️ التصويت والتعادل:</strong> يتوفر خيار «امتناع»، وفي حال التعادل تُفتح جولة حسم.</div>
-        <div class="rule-item"><strong>🎙️ كلمة الوداع:</strong> للمقصي فرصة أخيرة قبل مغادرة المقعد.</div>
-        <div class="rule-item"><strong>🌙 العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
+        <div class="rule-item"><strong>الفوز:</strong> المدينة تفوز بإقصاء المافيا؛ المافيا تفوز بتساوي العدد أو التفوق.</div>
+        <div class="rule-item"><strong>التصويت والتعادل:</strong> يتوفر خيار «امتناع»، وفي حال التعادل تُفتح جولة حسم.</div>
+        <div class="rule-item"><strong>كلمة الوداع:</strong> للمقصي فرصة أخيرة قبل مغادرة المقعد.</div>
+        <div class="rule-item"><strong>العزل الليلي:</strong> تُخفى الشاشة ويُغلق المايك تلقائياً لغير أصحاب الدور.</div>
       </div>
 
-      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;">
+      <button id="startWelcomeBtn" type="button" class="aqua-btn" style="width:100%;padding:15px;" onclick="window.__aquaDismissWelcome && window.__aquaDismissWelcome();">
         دخول البوابة (<span id="welcomeCountdown">6</span>s)
       </button>
     </div>
   </div>
 
-  <!-- بطاقة الدور -->
   <div id="roleModal" class="modal hidden">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:12px;color:var(--water-1);font-weight:800;">بطاقة السيرفر السرية</div>
-      <div id="roleModalIcon" style="font-size:52px;margin:10px 0;">🎭</div>
+      <div id="roleModalIcon" style="font-size:28px;margin:10px 0;color:var(--gold);font-weight:900;">دورك</div>
       <h2 id="roleModalTitle" style="margin:0 0 6px;">تم اختيارك كـ مواطن</h2>
       <p id="roleModalDesc" style="margin:0 0 18px;color:var(--muted);font-size:13.5px;"></p>
       <button id="closeRoleModalBtn" type="button" class="aqua-btn" style="width:100%;">فهمت — إخفاء البطاقة</button>
     </div>
   </div>
 
-  <!-- ملخص نهاية المباراة -->
   <div id="endModal" class="modal hidden">
     <div class="modal-card">
       <h2 id="endTitle" style="margin:0 0 6px;text-align:center;">انتهت المباراة</h2>
@@ -293,7 +325,6 @@
       </div>
     </div>
 
-    <!-- إعداد الغرفة -->
     <section id="lobbyCard" class="glass">
       <h2 style="margin:0 0 10px;">إعداد الغرفة</h2>
       <div class="grid-2" style="margin-bottom:12px;">
@@ -303,9 +334,10 @@
         </div>
         <div>
           <label>كشف الدور عند الموت</label>
-          <div class="aqua-toggle" role="group" aria-label="كشف الدور عند الموت">
-            <button type="button" id="revealYesBtn" class="toggle-pill active" data-reveal="true">💧 نعم</button>
-            <button type="button" id="revealNoBtn" class="toggle-pill" data-reveal="false">🫧 لا</button>
+          <div id="revealToggle" class="aqua-toggle" role="group" aria-label="كشف الدور عند الموت">
+            <span class="aqua-thumb" aria-hidden="true"></span>
+            <button type="button" id="revealYesBtn" class="toggle-pill active" data-reveal="true">مكشوف</button>
+            <button type="button" id="revealNoBtn" class="toggle-pill" data-reveal="false">سري</button>
           </div>
         </div>
       </div>
@@ -323,14 +355,13 @@
           <input id="codeInput" placeholder="مثال: AQ82" maxlength="8" style="text-transform:uppercase;" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;">دخول غرفة</button>
+          <button id="joinBtn" type="button" class="aqua-btn ghost" style="width:100%;" onclick="window.__aquaEnterRoom && window.__aquaEnterRoom(false);">دخول غرفة</button>
         </div>
       </div>
-      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;">إنشاء غرفة جديدة</button>
+      <button id="createBtn" type="button" class="aqua-btn" style="width:100%;" onclick="window.__aquaEnterRoom && window.__aquaEnterRoom(true);">إنشاء غرفة جديدة</button>
       <div id="lobbyLog" class="log" style="margin-top:12px;">جاهز لإنشاء أو دخول غرفة...</div>
     </section>
 
-    <!-- الطاولة الدائرية -->
     <section id="roomCard" class="glass hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;">
@@ -341,54 +372,12 @@
           <button id="dealBtn" type="button" class="aqua-btn" style="padding:8px 12px;font-size:12px;">توزيع الأدوار</button>
           <button id="resolveVoteBtn" type="button" class="aqua-btn gold" style="padding:8px 11px;font-size:12px;">حسم التصويت</button>
           <button id="endMatchBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">إنهاء</button>
-          <button id="camBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">📷 فيديو</button>
+          <button id="camBtn" type="button" class="aqua-btn ghost" style="padding:8px 11px;font-size:12px;">فيديو</button>
           <button id="leaveBtn" type="button" class="aqua-btn crimson" style="padding:8px 11px;font-size:12px;">خروج</button>
         </div>
       </div>
 
       <div class="phase-bar" id="phaseBar">
-        <button type="button" class="phase-pill active" data-channel="day">☀️ النهار</button>
-        <button type="button" class="phase-pill" data-channel="mafia">🗡️ المافيا</button>
-        <button type="button" class="phase-pill" data-channel="sniper">🎯 القناص</button>
-        <button type="button" class="phase-pill" data-channel="doctor">🩺 الطبيب</button>
-      </div>
-
-      <div class="arena" id="arena">
-        <div class="arena-center">
-          <div id="phaseTitle" style="font-size:13px;font-weight:900;color:var(--water-1);">الانتظار</div>
-          <div id="timerText" style="font-size:12px;color:var(--muted);margin-top:2px;">00:00</div>
-          <div id="myRoleMini" style="font-size:12px;color:var(--gold);margin-top:4px;">دورك: مخفي</div>
-          <button id="showRoleBtn" type="button" class="aqua-btn ghost" style="margin-top:8px;padding:6px 10px;font-size:11px;">بطاقتي</button>
-        </div>
-
-        <div id="nightVeil" class="night-veil hidden">
-          <div style="font-size:38px;margin-bottom:8px;">🌙</div>
-          <div id="veilTitle" style="font-size:17px;font-weight:900;color:#fff;">المدينة نائمة...</div>
-          <div id="veilSub" style="font-size:12.5px;color:var(--muted);margin-top:6px;">الشاشة والمايك مقفلان حتى انتهاء الدور الليلي</div>
-        </div>
-      </div>
-
-      <div id="camStrip" class="cam-strip hidden">
-        <video id="localCamVideo" autoplay muted playsinline></video>
-        <div style="font-size:12px;color:var(--muted);">
-          <div style="color:var(--text);font-weight:800;">الكاميرا الأمامية مفعّلة</div>
-          <div>تظهر على مقعدك وفي المعاينة المحلية.</div>
-        </div>
-      </div>
-    </section>
-
-    <div id="dock" class="glass dock hidden">
-      <button id="pttBtn" type="button" class="aqua-btn ptt">🎙️ اضغط واستمر للتحدث (إفلات = إغلاق)</button>
-      <div class="grid-3">
-        <button id="voteBtn" type="button" class="aqua-btn ghost">🗳️ تصويت</button>
-        <button id="abstainBtn" type="button" class="aqua-btn ghost">✋ امتناع</button>
-        <button id="powerBtn" type="button" class="aqua-btn crimson">⚡ قدرة</button>
-      </div>
-      <div id="logBox" class="log">جاهز...</div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const SERVER_WSS = "wss://mafia-voice-server.onrender.com";
-      const $ = (
+        <button type="button" class="phase-pill active" data-channel="day">النهار</button>
+        <button type="button" class="phase-pill" data-channel="mafia">المافيا</button>
+        <button type="button" class="phase-pill" data-channel
