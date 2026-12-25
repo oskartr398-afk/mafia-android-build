@@ -1,0 +1,21 @@
+name: Sign Mafia Aqua 27 Android release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release/mafia-aqua-27"]
+    paths: [".github/workflows/mafia-aqua-27.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: oskartr398-afk/mafia-voice-server/.github/workflows/android-release.yml@3290a6676f8612859084604cd42dfc0d122abcd2
+    with:
+      source_sha: "3290a6676f8612859084604cd42dfc0d122abcd2"
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASS }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASS }}
