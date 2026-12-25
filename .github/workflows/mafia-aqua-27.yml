@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   release:
-    uses: oskartr398-afk/mafia-voice-server/.github/workflows/android-release.yml@3290a6676f8612859084604cd42dfc0d122abcd2
+    uses: oskartr398-afk/mafia-voice-server/.github/workflows/android-release.yml@2989719175f5a7654c0574d70620c1186e9f6e95
     with:
-      source_sha: "3290a6676f8612859084604cd42dfc0d122abcd2"
+      source_sha: "2989719175f5a7654c0574d70620c1186e9f6e95"
     secrets:
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASS }}
